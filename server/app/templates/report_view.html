@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-11">
+      <div class="card card-primary">
+        <div class="card-header">
+          <h3 class="card-title">巡检报告详情 - {{ record.timePart }}</h3>
+          <div class="float-sm-right"><a href="javascript:history.back()">返回上级</a></div>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3"><div class="info-box"><span class="info-box-icon bg-info"><i class="fas fa-desktop"></i></span><div class="info-box-content"><span class="info-box-text">监控主机</span><span class="info-box-number">{{ stats.hosts }}</span></div></div></div>
+            <div class="col-md-3"><div class="info-box"><span class="info-box-icon bg-success"><i class="fas fa-check"></i></span><div class="info-box-content"><span class="info-box-text">在线主机</span><span class="info-box-number">{{ stats.online }}</span></div></div></div>
+            <div class="col-md-3"><div class="info-box"><span class="info-box-icon bg-danger"><i class="fas fa-bell"></i></span><div class="info-box-content"><span class="info-box-text">告警数量</span><span class="info-box-number">{{ stats.warns }}</span></div></div></div>
+            <div class="col-md-3"><div class="info-box"><span class="info-box-icon bg-warning"><i class="fas fa-database"></i></span><div class="info-box-content"><span class="info-box-text">数据库</span><span class="info-box-number">{{ stats.dbs }}</span></div></div></div>
+          </div>
+          <div id="reportChart" style="height:400px"></div>
+          <table class="table table-bordered">
+            <thead><tr><th>巡检项</th><th>结果</th><th>状态</th></tr></thead>
+            <tbody>
+              {% for item in items %}
+              <tr><td>{{ item[0] }}</td><td>{{ item[1] }}</td><td>{{ item[2] | safe }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer">
+          <button type="button" onclick="goback()" class="btn bg-danger btn-sm"><i class="fas fa-backward"></i> 返 回</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/common/antv/g2.min.js"></script>
+<script src="/static/common/antv/data-set.min.js"></script>
+<script>
+const chartData = {{ chart_data | tojson }};
+const chart = new G2.Chart({ container: 'reportChart', forceFit: true, height: 400 });
+chart.source(chartData);
+chart.interval().position('item*count').color('item');
+chart.render();
+</script>
+{% endblock %}

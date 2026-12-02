@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% block head %}
+<style>
+    .widget-content { align-items: center; flex-direction: row; padding: 1rem; font-family: muli,sans-serif; }
+    .widget-content .widget-content-outer { display: flex; flex: 1 1; flex-direction: column; }
+    .widget-content .widget-content-wrapper { align-items: center; display: flex; flex: 1 1; position: relative; }
+    .widget-content .widget-content-left .widget-heading { font-weight: 900; }
+    .widget-content .widget-content-left .widget-subheading { font-size:.88rem; cursor:pointer; }
+    .sub-label-left { font-size:.88rem; }
+    .widget-content .widget-content-right { margin-left: auto; }
+    .widget-content .widget-numbers { display: block; font-size: 1.8rem; font-weight: 900; }
+    .widget-content .widget-progress-wrapper { margin-top: 1rem; }
+    .progress.progress-bar-sm { height: 0.5rem; }
+    .progress, .progress-bar { display: flex; overflow: hidden; }
+    .progress { background-color: rgba(255,255,255,.3); }
+    .bg-danger { background-color: #e83e8c!important; }
+    .bg-danger-log { background-color: #4099ff!important; }
+    .bg-arielle-smile { background-image: radial-gradient(circle 248px at center,#16d9e3 0,#30c7ec 47%,#46aef7 100%)!important; }
+    .bg-happy-green { background-image: linear-gradient(180deg,#00b09b,#96c93d)!important; }
+    .bg-warm-flame { background-image: linear-gradient(45deg,#ff9a9e,#fad0c4 99%,#fad0c4)!important; }
+    .bg-love-kiss { background-image: linear-gradient(0deg,#ff0844 0,#ffb199)!important; }
+    .bg-plum-plate { background-image: linear-gradient(135deg,#667eea,#764ba2)!important; }
+    .bg-mean-fruit { background-image: linear-gradient(120deg,#fccb90,#d57eeb)!important; }
+    .bg-happy-fisher { background-image: linear-gradient(120deg,#89f7fe,#66a6ff)!important; }
+    .bg-happy-itmeo { background-image: linear-gradient(180deg,#2af598,#009efd)!important; }
+    .bg-mixed-hopes { background-image: linear-gradient(0deg,#c471f5 0,#fa71cd)!important; }
+    .bg-strong-bliss { background-image: linear-gradient(90deg,#f78ca0 0,#f9748f 19%,#fd868c 60%,#fe9a8b)!important; }
+    .bg-night-fade { background-image: linear-gradient(0deg,#a18cd1 0,#fbc2eb)!important; }
+    .bg-sunny-morning { background-image: linear-gradient(120deg,#f6d365,#fda085)!important; }
+    .bg-tempting-azure { background-image: linear-gradient(120deg,#84fab0,#8fd3f4)!important; }
+    .bg-amy-crisp { background-image: linear-gradient(120deg,#a6c0fe,#f68084)!important; }
+    .bg-grow-early { background-image: linear-gradient(0deg,#0ba360 0,#3cba92)!important; }
+    .bg-heavy-rain { background-image: linear-gradient(0deg,#cfd9df 0,#e2ebf0)!important; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="container-fluid">
+  <!-- Small boxes (Stat box) -->
+  <div class="row">
+    {% for b in dash.boxes %}
+    <div class="col-lg-3 col-6">
+      <div style="color:#fff;" class="small-box widget-content {{ b.cls }}">
+        <div class="widget-content-outer">
+          <div class="widget-content-wrapper">
+            <div class="widget-content-left">
+              <div class="widget-heading">{{ b.heading }}</div>
+              <div class="widget-subheading" onclick="hrefTopUrl('{{ b.url }}')">{{ b.sub }}</div>
+            </div>
+            <div class="widget-content-right"><div class="widget-numbers">{{ b.total }}</div></div>
+          </div>
+          <div class="widget-progress-wrapper">
+            <div class="progress-bar-sm progress">
+              <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="{{ b.percent }}" aria-valuemin="0" aria-valuemax="100" style="width:{{ b.percent }}%"></div>
+            </div>
+            <div class="progress-sub-label">
+              <div class="sub-label-left">在线<span>{{ b.online }}</span></div>
+              <div class="sub-label-right">{{ b.percent }}%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="row mb-2">
+    <div class="col-sm-12" style="color:#495057;">
+      <span data-trigger="hover" data-container="body" data-toggle="popover" data-placement="top" data-content="最近1小时系统的告警通知数量">最近1小时告警：</span><span style="margin-right:10px;font-weight:700;color:#4567ee!important;"><span>{{ dash.stats.warnCount }}</span></span>
+      <span data-trigger="hover" data-container="body" data-toggle="popover" data-placement="top" data-content="所有监控主机的平均监控频率">主机平均监控时间(秒)：</span><span style="margin-right:10px;font-weight:700;color:#4567ee!important;"><i class="far fa-clock"></i><span style="margin-left:5px;">{{ dash.stats.avgMonitorSec }}</span></span>
+      <span data-trigger="hover" data-container="body" data-toggle="popover" data-placement="top" data-content="即监控历史数据最长保留多少天，在server配置文件设置">历史数据保留时间(天)：</span><span style="margin-right:10px;font-weight:700;color:#4567ee!important;"><span>{{ dash.stats.keepDays }}</span></span>
+      <span data-trigger="hover" data-container="body" data-toggle="popover" data-placement="top" data-content="告警通知的方式">告警通知：</span><span style="margin-right:10px;font-weight:700;color:#4567ee!important;"><span>{{ dash.stats.warnNotify }}</span></span>
+      <span data-trigger="hover" data-container="body" data-toggle="popover" data-placement="top" data-content="告警级别从高到低共3级：重要、一般、信息">默认告警级别：</span><span style="margin-right:10px;font-weight:700;color:#4567ee!important;"><span>{{ dash.stats.defaultLevel }}</span></span>
+      <span data-trigger="hover" data-container="body" data-toggle="popover" data-placement="top" data-content="查看公众看板页面不需要登录，在server配置文件设置">公众看板：</span><span style="margin-right:10px;font-weight:700;color:#4567ee!important;"><span>{{ dash.stats.publicDash }}</span></span>
+      <span data-trigger="hover" data-container="body" data-toggle="popover" data-placement="top" data-content="管理员登录的账号和密码有没有修改">管理员账号/密码：</span><span style="margin-right:10px;font-weight:700;color:#4567ee!important;"><span>默认</span>/<span>默认</span></span>
+      <span data-trigger="hover" data-container="body" data-toggle="popover" data-placement="top" data-content="密码过期后所有账号都不能登录系统">密码过期时间：</span><span style="margin-right:10px;font-weight:700;color:#4567ee!important;"><span>{{ dash.stats.pwdExpire }}</span></span>
+      <span data-trigger="hover" data-container="body" data-toggle="popover" data-placement="top" data-content="server和agent的通信密钥wgToken">通信Token：</span><span style="margin-right:10px;font-weight:700;color:#4567ee!important;"><span>默认</span></span>
+      <span data-trigger="hover" data-container="body" data-toggle="popover" data-placement="top" data-content="web ssh服务">Web SSH：</span><span style="margin-right:10px;font-weight:700;color:#4567ee!important;"><span>已开启</span></span>
+    </div>
+  </div>
+
+  <div class="row">
+    <section class="col-lg-7 connectedSortable">
+      <div class="row">
+        <section class="col-lg-6 connectedSortable"><div id="chartInfoByte"></div></section>
+        <section class="col-lg-6 connectedSortable"><div id="chartInfoLoad"></div></section>
+      </div>
+    </section>
+    <section class="col-lg-5 connectedSortable">
+      <div id="chartCpuMemPer"></div>
+    </section>
+  </div>
+
+  <div class="row">
+    <section class="col-lg-3 connectedSortable"><div id="chartInfoList1"></div></section>
+    <section class="col-lg-3 connectedSortable"><div id="chartInfoHuantu"></div></section>
+    <section class="col-lg-3 connectedSortable"><div id="chartInfoList2"></div></section>
+    <section class="col-lg-3 connectedSortable"><div id="chartInfoList3"></div></section>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-3">
+      <div style="color:#fff;background-color:#6dd4b1!important;" class="info-box bg-arielle-smile">
+        <span class="info-box-icon"><i class="fa fa-memory"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">内存总和</span>
+          <span class="info-box-number" style="font-weight:900"><span>{{ dash.info.totalMem }}</span>G</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3">
+      <div style="color:#fff;background-color:#6dd4b1!important;" class="info-box bg-happy-itmeo">
+        <span class="info-box-icon"><i class="fa fa-microchip"></i></span>
+        <div class="info-box-content">
+          <span class="info-box-text">CPU核数总和</span>
+          <span class="info-box-number" style="font-weight:900"><span>{{ dash.info.totalCores }}</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3">
+      <div style="color:#fff;background-color:#6dd4b1!important;" class="info-box bg-happy-itmeo">
+        <span class="info-box-icon"><i class="fas fa-hard-drive"></i></span>
+        <div class="info-box-content" data-trigger="hover" data-container="body" data-toggle="popover" data-placement="top" data-content="每小时统计一次">
+          <span class="info-box-text">磁盘容量总和</span>
+          <span class="info-box-number" style="font-weight:900">{{ dash.info.totalDisk }}G</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3">
+      <div style="color:#fff;background-color:#6dd4b1!important;" class="info-box bg-arielle-smile">
+        <span class="info-box-icon"><i class="fa fa-network-wired"></i></span>
+        <div class="info-box-content" data-trigger="hover" data-container="body" data-toggle="popover" data-placement="top" data-content="所有主机最近5分钟传输总速率">
+          <span class="info-box-text">传输总速率(上行，下行)</span>
+          <span class="info-box-number" style="font-weight:900"><span>{{ dash.info.totalTx }}KB/s</span>，<span>{{ dash.info.totalRx }}KB/s</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/common/antv/data-set.min.js"></script>
+<script src="/static/common/antv/g2.min.js"></script>
+<script>
+const data1 = {{ dash.data1 | tojson }};
+const chart1 = new G2.Chart({ container: 'chartInfoList1', forceFit: true, height: 400 });
+chart1.source(data1, { percent: { formatter: val => { val = (val * 100) + '%'; if(val.length > 10){ val = val.substr(0,5)+'%'; } return val; } } });
+chart1.tooltip({ showTitle: false, itemTpl: '<li><span style="background-color:{color};" class="g2-tooltip-marker"></span>{name}的主机数量: {value}</li>' });
+chart1.coord('theta', { startAngle: Math.PI, endAngle: Math.PI * (3 / 2) });
+chart1.intervalStack().position('percent').color('item', ['#FF5371','#FFD22F','#26A3FF','#26CD7B']);
+chart1.render();
+
+const data2 = {{ dash.data2 | tojson }};
+const chart3 = new G2.Chart({ container: 'chartInfoList2', forceFit: true, height: 400 });
+chart3.source(data2, { percent: { formatter: val => { val = (val * 100) + '%'; if(val.length > 10){ val = val.substr(0,5)+'%'; } return val; } } });
+chart3.coord('theta');
+chart3.tooltip({ showTitle: false });
+chart3.intervalStack().position('percent').color('item', ['#FF5371','#FFD22F','#26A3FF','#26CD7B']);
+chart3.render();
+
+const huantuChartInfos = {{ dash.huantu | tojson }};
+const chart6 = new G2.Chart({ container: 'chartInfoHuantu', forceFit: true, height: 400, animate: false });
+chart6.source(huantuChartInfos, { percent: { formatter: val => { val = (val * 100) + '%'; if(val.length > 10){ val = val.substr(0,5)+'%'; } return val; } } });
+chart6.coord('theta', { radius: 0.95, innerRadius: 0.6 });
+chart6.tooltip({ showTitle: false, itemTpl: '<li><span style="background-color:{color};" class="g2-tooltip-marker"></span>{name}: {value}</li>' });
+chart6.guide().html({ position: ['50%','50%'], html: '<div style="color:#8c8c8c;font-size:14px;text-align:center;width:10em;">监控资源总数量<br><span style="color:#8c8c8c;font-size:20px">{{ dash.huantuTotal }}</span></div>' });
+chart6.intervalStack().position('percent').color('item');
+chart6.render();
+
+const chartInfoDownPerData = {{ dash.downPer | tojson }};
+const chart4 = new G2.Chart({ container: 'chartInfoList3', forceFit: true, height: 400 });
+chart4.source(chartInfoDownPerData);
+chart4.coord('theta');
+chart4.tooltip({ showTitle: false });
+chart4.intervalStack().position('percent').color('item', ['#1890ff','#37c661','#fbce1e','#1E3D73','#8a4be2','#1dc5c5','#FF5371']);
+chart4.render();
+
+const dataByte = {{ dash.dataByte | tojson }};
+const chartByte = new G2.Chart({ container: 'chartInfoByte', forceFit: true, height: 300, padding: 'auto' });
+chartByte.source(dataByte);
+chartByte.scale('value', { max: {{ dash.maxByte }}, min: 0 });
+chartByte.axis('type', { label: { textStyle: { fill: '#aaaaaa' } } });
+chartByte.axis('value', { grid: null, label: { textStyle: { fill: '#aaaaaa' } } });
+chartByte.legend({ position: 'top-center' });
+chartByte.interval().position('type*value').color('name').opacity(1).adjust([{ type: 'dodge', marginRatio: 1/32 }]);
+chartByte.render();
+
+const dataLoad = {{ dash.dataLoad | tojson }};
+const chartLoad = new G2.Chart({ container: 'chartInfoLoad', forceFit: true, height: 300, padding: 'auto' });
+chartLoad.source(dataLoad);
+chartLoad.scale('value', { alias: '主机系统负载值', max: {{ dash.maxLoad }}, min: 0 });
+chartLoad.axis('type', { label: { textStyle: { fill: '#aaaaaa' } } });
+chartLoad.axis('value', { grid: null, label: { textStyle: { fill: '#aaaaaa' } } });
+chartLoad.legend({ position: 'top-center' });
+chartLoad.interval().position('type*value').color('name').opacity(1).adjust([{ type: 'dodge', marginRatio: 1/32 }]);
+chartLoad.render();
+
+const dataCpuMemPer = {{ dash.dataCpuMemPer | tojson }};
+const chartCpuMemPer = new G2.Chart({ container: 'chartCpuMemPer', forceFit: true, height: 300, padding: 'auto' });
+chartCpuMemPer.source(dataCpuMemPer);
+chartCpuMemPer.scale('value', { max: {{ dash.maxPer }}, min: 0 });
+chartCpuMemPer.axis('type', { label: { textStyle: { fill: '#aaaaaa' } } });
+chartCpuMemPer.axis('value', { grid: null, label: { textStyle: { fill: '#aaaaaa' } } });
+chartCpuMemPer.legend({ position: 'top-center' });
+chartCpuMemPer.interval().position('type*value').color('name', ['#FF5371','#8a4be2','#1dc5c5']).opacity(1).adjust([{ type: 'dodge', marginRatio: 1/32 }]);
+chartCpuMemPer.render();
+</script>
+{% endblock %}

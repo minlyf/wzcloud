@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card card-dark">
+        <div class="card-header">
+          <h3 class="card-title"><i class="fas fa-terminal"></i>&nbsp;Web SSH {{ hostname or '' }}</h3>
+        </div>
+        <div class="card-body" style="background:#1e1e1e;color:#d4d4d4;font-family:Consolas,monospace;min-height:420px">
+          <p>WZCLOUD Web SSH 终端</p>
+          <p>目标主机：{{ hostname or '未指定' }}</p>
+          <p style="color:#6a9955"># 复刻版提示：Web SSH 需要 server 端开启 sshd 代理服务（原版通过 WebSocket 转发）。</p>
+          <p style="color:#6a9955"># 请在 server 配置文件 application.yml 中配置 webSsh: yes 后使用。</p>
+          <p><span style="color:#569cd6">[root@{{ hostname or 'host' }} ~]#</span> <span class="blink">▌</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

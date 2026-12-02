@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>WZCLOUD - 公众看板</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/AdminLTE/plugins/fontawesome-free/css/all.min.css">
+<link rel="stylesheet" href="/static/AdminLTE/dist/css/adminlte.min.css">
+<link rel="shortcut icon" type="image/x-icon" href="/static/logincss/favicon.png"/>
+<style>
+body { background:#f4f6f9; }
+.bg-arielle-smile { background-image: radial-gradient(circle 248px at center,#16d9e3 0,#30c7ec 47%,#46aef7 100%)!important; }
+.bg-happy-green { background-image: linear-gradient(180deg,#00b09b,#96c93d)!important; }
+.bg-happy-itmeo { background-image: linear-gradient(180deg,#2af598,#009efd)!important; }
+.bg-mixed-hopes { background-image: linear-gradient(0deg,#c471f5 0,#fa71cd)!important; }
+.bg-strong-bliss { background-image: linear-gradient(90deg,#f78ca0 0,#f9748f 19%,#fd868c 60%,#fe9a8b)!important; }
+.widget-content { color:#fff; padding:1rem; border-radius:.25rem; margin-bottom:1rem; }
+.widget-numbers { font-size:1.8rem; font-weight:900; }
+</style>
+</head>
+<body>
+<div class="container-fluid" style="padding:20px">
+  <h4 style="margin-bottom:15px"><img src="/static/logincss/logo.png" width="30" height="30" style="opacity:.8"> WZCLOUD 公众看板</h4>
+  <div class="row">
+    {% for b in dash.boxes %}
+    <div class="col-lg-3 col-6">
+      <div class="widget-content {{ b.cls }}">
+        <div style="font-weight:900">{{ b.heading }}</div>
+        <div style="font-size:.88rem">{{ b.sub }}</div>
+        <div class="widget-numbers">{{ b.total }}</div>
+        <div style="font-size:.88rem">在线 {{ b.online }}（{{ b.percent }}%）</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="row">
+    <div class="col-lg-3"><div class="info-box bg-arielle-smile" style="color:#fff"><span class="info-box-icon"><i class="fa fa-memory"></i></span><div class="info-box-content"><span class="info-box-text">内存总和</span><span class="info-box-number">{{ dash.info.totalMem }}G</span></div></div></div>
+    <div class="col-lg-3"><div class="info-box bg-happy-itmeo" style="color:#fff"><span class="info-box-icon"><i class="fa fa-microchip"></i></span><div class="info-box-content"><span class="info-box-text">CPU核数总和</span><span class="info-box-number">{{ dash.info.totalCores }}</span></div></div></div>
+    <div class="col-lg-3"><div class="info-box bg-happy-itmeo" style="color:#fff"><span class="info-box-icon"><i class="fas fa-hard-drive"></i></span><div class="info-box-content"><span class="info-box-text">磁盘容量总和</span><span class="info-box-number">{{ dash.info.totalDisk }}G</span></div></div></div>
+    <div class="col-lg-3"><div class="info-box bg-arielle-smile" style="color:#fff"><span class="info-box-icon"><i class="fa fa-network-wired"></i></span><div class="info-box-content"><span class="info-box-text">传输总速率</span><span class="info-box-number">{{ dash.info.totalTx }}/{{ dash.info.totalRx }} KB/s</span></div></div></div>
+  </div>
+  <div class="row">
+    <section class="col-lg-3"><div id="chartInfoList1"></div></section>
+    <section class="col-lg-3"><div id="chartInfoHuantu"></div></section>
+    <section class="col-lg-3"><div id="chartInfoList2"></div></section>
+    <section class="col-lg-3"><div id="chartInfoList3"></div></section>
+  </div>
+</div>
+<script src="/static/AdminLTE/plugins/jquery/jquery.min.js"></script>
+<script src="/static/common/antv/g2.min.js"></script>
+<script>
+const data1 = {{ dash.data1 | tojson }};
+const c1 = new G2.Chart({container:'chartInfoList1', forceFit:true, height:300});
+c1.source(data1); c1.coord('theta'); c1.intervalStack().position('percent').color('item',['#FF5371','#FFD22F','#26A3FF','#26CD7B']); c1.render();
+const data2 = {{ dash.data2 | tojson }};
+const c2 = new G2.Chart({container:'chartInfoList2', forceFit:true, height:300});
+c2.source(data2); c2.coord('theta'); c2.intervalStack().position('percent').color('item',['#FF5371','#FFD22F','#26A3FF','#26CD7B']); c2.render();
+const huantu = {{ dash.huantu | tojson }};
+const c3 = new G2.Chart({container:'chartInfoHuantu', forceFit:true, height:300});
+c3.source(huantu); c3.coord('theta',{radius:0.95,innerRadius:0.6}); c3.intervalStack().position('percent').color('item'); c3.render();
+const downPer = {{ dash.downPer | tojson }};
+const c4 = new G2.Chart({container:'chartInfoList3', forceFit:true, height:300});
+c4.source(downPer); c4.coord('theta'); c4.intervalStack().position('percent').color('item'); c4.render();
+</script>
+</body>
+</html>

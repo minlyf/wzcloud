@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title"><i class="{{ icon }} nav-icon"></i>&nbsp;{{ title }}</h3>
+          <div class="float-sm-right">
+            <form class="form-inline ml-3">
+              <button type="button" onclick="searchByState('')" class="btn btn-primary btn-sm" style="margin-right:5px;">全部</button>
+              <button type="button" onclick="searchByState('1')" class="btn btn-success btn-sm" style="margin-right:5px;">在线</button>
+              <button type="button" onclick="searchByState('2')" class="btn bg-danger btn-sm" style="margin-right:5px;">已离线</button>
+              <div class="input-group input-group-sm">
+                <select style="width:150px;margin-right:5px;" class="form-control" name="groupId" id="groupId" onchange="searchByGroupId()">
+                  <option value="">选择标签</option>
+                  {% for g in groups %}
+                  <option value="{{ g.id }}" {% if params.groupId == g.id %}selected{% endif %}>{{ g.groupName }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="container" style="width:100%;height:1020px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/common/antv/g6.min.js"></script>
+<script>
+var pageFlag = "{{ flag }}";
+const data = {{ graph_data | tojson }};
+
+// 计算边方向角
+function getLabelPosition(shape, ratio) {
+  const point = shape.getPoint(ratio);
+  const nextPoint = shape.getPoint(Math.min(ratio + 0.01, 1));
+  const angle = Math.atan2(nextPoint.y - point.y, nextPoint.x - point.x);
+  return { angle };
+}
+const Util = G6.Util;
+const transform = Util.transform;
+
+G6.registerEdge("arrow-running", {
+  afterDraw(cfg, group) {
+    const shape = group.get("children")[0];
+    const arrow = group.addShape("marker", {
+      attrs: {
+        x: 16, y: 0, r: 8, lineWidth: 2, stroke: "#3370ff", fill: "#fff",
+        symbol: (x, y, r) => [["M", x - 6, y - 4], ["L", x - 2, y], ["L", x - 6, y + 4]]
+      }
+    });
+    arrow.animate((ratio) => {
+      const tmpPoint = shape.getPoint(ratio);
+      const pos = getLabelPosition(shape, ratio);
+      let matrix = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+      matrix = transform(matrix, [["t", -tmpPoint.x, -tmpPoint.y], ["r", pos.angle], ["t", tmpPoint.x, tmpPoint.y]]);
+      return { x: tmpPoint.x, y: tmpPoint.y, matrix };
+    }, { repeat: true, duration: 3000 });
+  }
+}, "quadratic");
+
+const tooltip = new G6.Tooltip({
+  offsetX: 10, offsetY: 20, itemTypes: ['node'],
+  getContent(e) {
+    const outDiv = document.createElement('div');
+    outDiv.style.width = '180px';
+    const m = e.item.getModel();
+    if (m.label == "Server") {
+      outDiv.innerHTML = `<h6>节点信息</h6><ul><li>名称: ${m.label}</li></ul>`;
+    } else if (pageFlag == "host") {
+      outDiv.innerHTML = `<h6>节点信息</h6><ul><li>名称: ${m.label}</li><li>CPU使用率: ${m.cpuPer}%</li><li>内存使用率: ${m.memPer}%</li><li>上行速率: ${m.txbyt}KB/s</li><li>下行速率: ${m.rxbyt}KB/s</li><li>系统负载(5分钟): ${m.fiveLoad}</li><li>运行进程数量: ${m.procs}</li><li>连接数量: ${m.netConnections}</li></ul>`;
+    } else if (pageFlag == "ping") {
+      outDiv.innerHTML = `<h6>节点信息</h6><ul><li>名称: ${m.label}</li><li>响应时间: ${m.cpuPer}ms</li></ul>`;
+    } else {
+      outDiv.innerHTML = `<h6>节点信息</h6><ul><li>名称: ${m.label}</li><li>CPU使用率: ${m.cpuPer}%</li><li>内存使用率: ${m.memPer}%</li></ul>`;
+    }
+    return outDiv;
+  }
+});
+
+const container = document.getElementById('container');
+const graph = new G6.Graph({
+  container: 'container',
+  width: container.scrollWidth || 1800,
+  height: 1020,
+  layout: { type: 'force', preventOverlap: true, linkDistance: 400 },
+  modes: { default: ['drag-canvas', 'zoom-canvas', 'click-select', 'drag-node'] },
+  defaultNode: {
+    type: 'image', size: 20,
+    style: { fill: '#DEE9FF', stroke: '#5B8FF9' },
+    labelCfg: { position: 'bottom' }
+  },
+  defaultEdge: {
+    type: "arrow-running",
+    style: { endArrow: true, lineWidth: 2, lineAppendWidth: 15, stroke: '#C2C8D5' }
+  },
+  plugins: [tooltip]
+});
+graph.data(data);
+graph.render();
+window.onresize = () => {
+  if (!graph || graph.get('destroyed')) return;
+  if (!container || !container.scrollWidth) return;
+  graph.changeSize(container.scrollWidth, 1020);
+};
+
+function searchByGroupId(){
+  var u = new URL(window.location.href);
+  u.searchParams.set('groupId', $("#groupId").val());
+  window.location.href = u.pathname + (u.searchParams.toString() ? '?' + u.searchParams.toString() : '');
+}
+function searchByState(state){
+  var u = new URL(window.location.href);
+  u.searchParams.set('state', state);
+  window.location.href = u.pathname + (u.searchParams.toString() ? '?' + u.searchParams.toString() : '');
+}
+</script>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-11">
+      <div class="card card-primary">
+        <div class="card-header">
+          <h3 class="card-title">批量添加{{ schema.title }}</h3>
+          <div class="float-sm-right"><a href="javascript:history.back()">返回上级</a></div>
+        </div>
+        <form role="form" id="form1" method="post" action="{{ res_base }}/saveBatch">
+          <div class="card-body">
+            {% for fd in common_fields %}
+            <div class="form-group">
+              <label>{% if fd.required %}<font color="red">*</font>{% endif %}{{ fd.label }}</label>
+              {% if fd.type == 'select_host' %}
+              <select class="form-control select2" name="{{ fd.name }}" id="{{ fd.name }}">
+                <option value="">请选择</option>
+                {% for h in hosts %}
+                <option value="{{ h.hostname }}">{{ h.hostname }} ({{ h.hostName }})</option>
+                {% endfor %}
+              </select>
+              {% elif fd.type == 'radio' %}
+              <div class="input-group">
+                {% for ov, ol in fd.options %}
+                <div class="icheck-{% if loop.index == 1 %}primary{% else %}teal{% endif %} d-inline" {% if not loop.first %}style="margin-left:30px;"{% endif %}>
+                  <input type="radio" id="c{{ fd.name }}{{ loop.index }}" name="{{ fd.name }}" value="{{ ov }}" {% if loop.first %}checked{% endif %}>
+                  <label for="c{{ fd.name }}{{ loop.index }}"><span style="opacity:.70">{{ ol }}</span></label>
+                </div>
+                {% endfor %}
+              </div>
+              {% else %}
+              <input type="text" class="form-control" name="{{ fd.name }}" id="{{ fd.name }}" placeholder="{{ fd.placeholder }}">
+              {% endif %}
+            </div>
+            {% endfor %}
+            <div id="dataRows"></div>
+            <button type="button" onclick="addRow()" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> 添加一行</button>
+          </div>
+          <div class="card-footer">
+            <button type="submit" class="btn btn-primary btn-sm" style="margin-right:10px;"><i class="fas fa-save"></i> 保 存</button>
+            <button type="button" onclick="goback()" class="btn bg-danger btn-sm"><i class="fas fa-backward"></i> 返 回</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="dataHideContent" style="display:none">
+  <div id="dataFrom_{num}" class="card card-primary card-outline">
+    <div class="card-body">
+      {% for fd in row_fields %}
+      <div class="form-group">
+        <label>{% if fd.required %}<font color="red">*</font>{% endif %}<span>{{ fd.label }}</span></label>
+        <input type="text" autocomplete="off" class="form-control" name="{{ fd.name }}_{num}" id="{{ fd.name }}_{num}">
+      </div>
+      {% endfor %}
+      <div class="form-group">
+        <div class="col-12"><button type="button" onclick="removeDiv('dataFrom_{num}')" class="btn bg-danger btn-sm">删除此行</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+var rowNum = 0;
+function addRow(){
+  rowNum++;
+  var html = $('#dataHideContent').html().replace(/\{num\}/g, rowNum);
+  $('#dataRows').append(html);
+}
+$(function(){
+  $('.select2').select2({theme:'bootstrap4'});
+  addRow();
+});
+</script>
+{% endblock %}

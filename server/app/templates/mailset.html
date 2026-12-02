@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-11">
+      <div class="card card-primary">
+        <div class="card-header">
+          <h3 class="card-title"><i class="nav-icon far fa-envelope"></i>&nbsp;告警邮件设置</h3>
+        </div>
+        <form role="form" id="form1" method="post" action="/mailset/save">
+          <input type="hidden" name="id" value="{{ cfg.id or '' }}"/>
+          <div class="card-body">
+            <div class="form-group">
+              <label><font color="red">*</font>发送邮箱帐号</label>
+              <input type="text" value="{{ cfg.fromMailName or '' }}" autocomplete="off" class="validate[required,maxSize[60]] form-control" name="fromMailName" id="fromMailName" placeholder="123456@qq.com">
+            </div>
+            <div class="form-group">
+              <label><font color="red">*</font>发送邮箱密码
+                <span data-trigger="hover" data-container="body" data-toggle="popover" data-placement="top" data-content="显示密码" onclick="javascript:showPasswd();" style="cursor:pointer;margin-left:10px"><i id="eyeSwitch" class="fa fa-eye"></i></span>
+                <span class="text-muted">（QQ邮箱请使用授权码）</span>
+              </label>
+              <input type="password" value="{{ cfg.fromPwd or '' }}" autocomplete="off" class="validate[required,maxSize[100]] form-control" name="fromPwd" id="fromPwd">
+            </div>
+            <div class="form-group">
+              <label><font color="red">*</font>SMTP服务器地址</label>
+              <input type="text" value="{{ cfg.smtpHost or '' }}" autocomplete="off" class="validate[required] form-control" name="smtpHost" id="smtpHost" placeholder="smtp.qq.com">
+            </div>
+            <div class="form-group">
+              <label><font color="red">*</font>SMTP端口</label>
+              <input type="text" value="{{ cfg.smtpPort or '465' }}" autocomplete="off" class="validate[required] form-control" name="smtpPort" id="smtpPort" placeholder="465">
+            </div>
+            <div class="form-group">
+              <label>是否启用SSL</label>
+              <select class="form-control" name="smtpSSL" id="smtpSSL">
+                <option value="1" {% if cfg.smtpSSL != '0' %}selected{% endif %}>启用</option>
+                <option value="0" {% if cfg.smtpSSL == '0' %}selected{% endif %}>停用</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label><font color="red">*</font>接收邮箱（多个用英文逗号隔开）</label>
+              <input type="text" value="{{ cfg.toMail or '' }}" autocomplete="off" class="validate[required] form-control" name="toMail" id="toMail" placeholder="admin@example.com">
+            </div>
+            <div class="form-group">
+              <label>告警邮件发送方式</label>
+              <select class="form-control" name="javaxMail" id="javaxMail">
+                <option value="1" {% if cfg.javaxMail != '2' %}selected{% endif %}>JavaMail</option>
+                <option value="2" {% if cfg.javaxMail == '2' %}selected{% endif %}>SpringMail</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="submit" class="btn btn-primary btn-sm" style="margin-right:10px;"><i class="fas fa-save"></i> 保 存</button>
+            <button type="button" onclick="testSend()" class="btn btn-primary btn-sm" style="margin-right:10px;">测试发送</button>
+            <button type="button" onclick="pauseMail()" class="btn bg-danger btn-sm">暂停邮件</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function showPasswd(){
+  var p = $('#fromPwd');
+  if(p.attr('type') == 'password'){ p.attr('type','text'); $('#eyeSwitch').removeClass('fa-eye').addClass('fa-eye-slash'); }
+  else { p.attr('type','password'); $('#eyeSwitch').removeClass('fa-eye-slash').addClass('fa-eye'); }
+}
+function testSend(){
+  toastr.info('正在发送测试邮件......');
+  $.ajax({url:'/mailset/testSend', type:'POST', data:$('#form1').serialize(), success:function(data){
+    if(data == 'success'){ toastr.success('测试邮件发送成功'); } else { toastr.error(data); }
+  }});
+}
+function pauseMail(){
+  if(confirm('确定暂停邮件告警吗？')){
+    $.ajax({url:'/mailset/pause', type:'POST', success:function(){ toastr.success('已暂停邮件告警'); }});
+  }
+}
+$(function(){ $('#form1').validationEngine({promptPosition:'topRight', scroll:false}); });
+</script>
+{% endblock %}

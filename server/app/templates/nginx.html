@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-11">
+      <div class="card card-primary">
+        <div class="card-header">
+          <h3 class="card-title"><i class="nav-icon fa-solid fa-pizza-slice"></i>&nbsp;Nginx日志检测</h3>
+        </div>
+        <form role="form" id="form1" method="post" action="/nginxMonitor/upload" enctype="multipart/form-data">
+          <div class="card-body">
+            <div class="form-group"><span class="text-muted">上传Nginx访问日志文件（access.log），系统将分析状态码分布、慢请求、异常IP等</span></div>
+            <div class="form-group">
+              <label><font color="red">*</font>选择日志文件</label>
+              <div class="input-group">
+                <div class="custom-file">
+                  <input type="file" class="custom-file-input" name="file" id="file">
+                  <label class="custom-file-label" for="file">选择文件</label>
+                </div>
+              </div>
+            </div>
+            {% if result %}
+            <div class="form-group">
+              <label>检测结果</label>
+              <pre style="background:#f8f9fa;padding:10px;border-radius:4px">{{ result }}</pre>
+            </div>
+            {% endif %}
+          </div>
+          <div class="card-footer">
+            <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-upload"></i> 上传并检测</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/AdminLTE/plugins/bs-custom-file-input/bs-custom-file-input.min.js"></script>
+<script>$(function(){ bsCustomFileInput.init(); });</script>
+{% endblock %}

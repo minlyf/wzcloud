@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ application.wgName }}</title>
+  <base href="/"/>
+  <meta charset="utf-8">
+  <link rel="shortcut icon" type="image/x-icon" href="{{ application.icoUrl }}"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <!-- Tell the browser to be responsive to screen width -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="/static/dapingNine/common.css">
+
+</head>
+<body>
+<div class="body-background">
+  <div class="back"></div>
+  <div class="head">
+    <div class="weather"><span id="showTime"></span></div>
+    <h1><span style="color: white">{{ application.wgName }}</span></h1>
+  </div>
+  <div class="mainbox">
+    <ul class="clearfix">
+      <li>
+        <div class="boxall" style="height:400px;">
+          <div class="alltitle">监控资源在线百分比</div>
+          <div class="navboxall" id="echart5"></div>
+        </div>
+        <div class="boxall" style="height:260px;">
+          <div class="alltitle">磁盘IO吞吐量(读取、写入)</div>
+          <div class="navboxall" >
+            <div class="wrap">
+              <ul>
+                {% for item in diskIoStateList %}
+                  <li><p><span style="width:100%">{{ item.hostname~'，'~item.readIoAvg~'MB/s'~'，'~item.writeIoAvg~'MB/s' }}</span></p></li>
+                {% endfor %}
+              </ul>
+            </div>
+
+          </div>
+        </div>
+        <div class="boxall" style="height:260px;">
+          <div class="alltitle">监控资源数量</div>
+          <div class="navboxall" id="echart1"></div>
+        </div>
+      </li>
+      <li>
+
+        <div class="boxall" style="height:230px">
+          <div class="clearfix navboxall" style="height: 100%">
+            <div class="pulll_left num">
+              <div class="numbt">平台监控资源<span></span></div>
+              <div class="numtxt">{{ resourceAllSize }}</div>
+            </div>
+            <div class="pulll_right zhibiao">
+              <div class="zb1"><span>CPU%最高</span><div id="zb1"></div></div>
+              <div class="zb2"><span>CPU%平均</span><div id="zb2"></div></div>
+              <div class="zb3"><span>CPU%最低</span><div id="zb3"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="boxall" style="height:350px">
+          <div class="alltitle">最新主机波动数据</div>
+          <div class="navboxall" id="echart4"></div>
+
+        </div>
+        <div class="boxall" style="height:340px">
+          <div class="alltitle">服务接口/数据库监控状态</div>
+          <div class="navboxall" id="echart3"></div>
+        </div>
+      </li>
+      <li>
+        <div class="boxall" style="height:300px">
+          <div class="alltitle">主机实时数据</div>
+          <div class="navboxall">
+            <table class="table1" width="100%" border="0" cellspacing="0" cellpadding="0">
+              <tbody>
+              <tr>
+                <th scope="col">序号</th>
+                <th scope="col">性能指标</th>
+                <th scope="col">数据</th>
+              </tr>
+              <tr>
+                <td><span>1</span></td>
+                <td>内存使用率最高</td>
+                <td>{{ maxMemInfo~'%' }}</td>
+              </tr>
+              <tr>
+                <td><span>2</span></td>
+                <td>内存使用率平均</td>
+                <td>{{ avgMemInfo~'%' }}</td>
+              </tr>
+              <tr>
+                <td><span>3</span></td>
+                <td>内存使用率最低</td>
+                <td>{{ minMemInfo~'%' }}</td>
+              </tr>
+              <tr>
+                <td><span>4</span></td>
+                <td>运行平均时长</td>
+                <td>{{ uptimeSum }}</td>
+              </tr>
+              <tr>
+                <td><span>5</span></td>
+                <td>交换区内存使用率最高</td>
+                <td>{{ maxSwapMemInfo~'%' }}</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="boxall" style="height: 300px">
+          <div class="alltitle">服务器性能数据</div>
+          <div class="navboxall">
+            <table class="table1" width="100%" border="0" cellspacing="0" cellpadding="0">
+              <tbody>
+              <tr>
+                <th scope="col">排名</th>
+                <th scope="col">性能指标</th>
+                <th scope="col">数据</th>
+              </tr>
+              <tr>
+                <td><span>1</span></td>
+                <td>磁盘总使用率最高</td>
+                <td>{{ maxDiskPer~'%' }}</td>
+              </tr>
+              <tr>
+                <td><span>2</span></td>
+                <td>磁盘总使用率平均</td>
+                <td>{{ avgDiskPer~'%' }}</td>
+              </tr>
+              <tr>
+                <td><span>3</span></td>
+                <td>磁盘总使用率最低</td>
+                <td>{{ minDiskPer~'%' }}</td>
+              </tr>
+              <tr>
+                <td><span>4</span></td>
+                <td>系统负载5分钟最高</td>
+                <td>{{ maxFiveLoad }}</td>
+              </tr>
+              <tr>
+                <td><span>5</span></td>
+                <td>系统负载15分钟最高</td>
+                <td>{{ maxFifteenLoad }}</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="boxall" style="height:320px">
+          <div class="alltitle">深度监控资源数量</div>
+          <div class="navboxall" id="echart2"></div>
+        </div>
+
+      </li>
+    </ul>
+
+  </div>
+</div>
+
+<script type="text/javascript" src="/static/daping/js/jquery.js"></script>
+<script type="text/javascript" src="/static/dapingNine/echarts.min.js"></script>
+<script type="text/javascript" src="/static/dapingNine/jquery.limarquee.js"></script>
+<script type="text/javascript" src="/static/dapingNine/jquery.cxselect.min.js"></script>
+
+<!-- Toastr -->
+<link rel="stylesheet" href="/static/AdminLTE/plugins/toastr/toastr.min.css">
+<!-- Toastr -->
+<script src="/static/AdminLTE/plugins/toastr/toastr.min.js"></script>
+<script>
+  const hostOnLinePer = {{ (hostOnLinePer) | tojson }};
+  const appOnLinePer = {{ (appOnLinePer) | tojson }};
+  const dockerOnLinePer = {{ (dockerOnLinePer) | tojson }};
+  const portOnLinePer = {{ (portOnLinePer) | tojson }};
+  const dceOnLinePer = {{ (dceOnLinePer) | tojson }};
+  const snmpOnLinePer = {{ (snmpOnLinePer) | tojson }};
+  const customInfoOnLinePer = {{ (customInfoOnLinePer) | tojson }};
+  const fileSafeOnLinePer = {{ (fileSafeOnLinePer) | tojson }};
+  const dbTableOnLinePer = {{ (dbTableOnLinePer) | tojson }};
+  const dbInfoOnLinePer = {{ (dbInfoOnLinePer) | tojson }};
+  const heathOnLinePer = {{ (heathOnLinePer) | tojson }};
+  const maxCpuInfo = {{ (maxCpuInfo) | tojson }};
+  const avgCpuInfo = {{ (avgCpuInfo) | tojson }};
+  const minCpuInfo = {{ (minCpuInfo) | tojson }};
+  const takeFirst20NameList = {{ (takeFirst20NameList) | tojson }};
+  const takeFirst20ValList = {{ (takeFirst20ValList) | tojson }};
+  const totalSystemInfoSize = {{ (totalSystemInfoSize) | tojson }};
+  const totalSizeApp = {{ (totalSizeApp) | tojson }};
+  const dockerSize = {{ (dockerSize) | tojson }};
+  const portSize = {{ (portSize) | tojson }};
+  const netTotalSize = {{ (netTotalSize) | tojson }};
+  const fileWarnSize = {{ (fileWarnSize) | tojson }};
+  const customInfoSize = {{ (customInfoSize) | tojson }};
+  const fileSafeSize = {{ (fileSafeSize) | tojson }};
+  const dbInfoSize = {{ (dbInfoSize) | tojson }};
+  const heathSize = {{ (heathSize) | tojson }};
+  const dbTableSize = {{ (dbTableSize) | tojson }};
+  const taskJobSize = {{ (taskJobSize) | tojson }};
+  const resultListCpuTime = {{ (resultListCpuTime) | tojson }};
+  const resultListCpuData = {{ (resultListCpuData) | tojson }};
+  const resultListMemData = {{ (resultListMemData) | tojson }};
+  const resultListProcsData = {{ (resultListProcsData) | tojson }};
+
+
+  $(function(){
+    $('.wrap,.adduser').liMarquee({
+      direction: 'up',//身上滚动
+      runshort: false,//内容不足时不滚动
+      scrollamount: 20//速度
+    });
+  });
+
+  echarts_1();
+  echarts_2();
+  echarts_3();
+  echarts_4();
+  echarts_5();
+  zb1();
+  zb2();
+  zb3();
+  function echarts_1() {
+    // 基于准备好的dom，初始化echarts实例
+    var myChart = echarts.init(document.getElementById('echart1'));
+    option = {
+      tooltip : {
+        trigger: 'item',
+        formatter: "{b} : {c} ({d}%)"
+      },
+      legend: {
+        right:0,
+        top:30,
+        height:160,
+        itemWidth:10,
+        itemHeight:10,
+        itemGap:10,
+        textStyle:{
+          color: 'rgba(255,255,255,.6)',
+          fontSize:12
+        },
+        orient:'vertical',
+        data:['主机','进程','Docker','端口','计划任务','网络设备']
+      },
+      calculable : true,
+      series : [
+        {
+          name:' ',
+          color: ['#62c98d', '#2f89cf', '#4cb9cf', '#53b666', '#62c98d', '#205acf', '#c9c862', '#c98b62', '#c962b9', '#7562c9','#c96262','#c25775','#00b7be'],
+          type:'pie',
+          radius : [30, 70],
+          center : ['35%', '50%'],
+          roseType : 'radius',
+          label: {
+            normal: {
+              show: true
+            },
+            emphasis: {
+              show: true
+            }
+          },
+          lableLine: {
+            normal: {
+              show: true
+            },
+            emphasis: {
+              show: true
+            }
+          },
+          data:[
+            {value:totalSystemInfoSize, name:'主机'},
+            {value:totalSizeApp, name:'进程'},
+            {value:dockerSize, name:'Docker'},
+            {value:portSize, name:'端口'},
+            {value:taskJobSize, name:'计划任务'},
+            {value:netTotalSize, name:'网络设备'},
+          ]
+        },
+      ]
+    };
+    // 使用刚指定的配置项和数据显示图表。
+    myChart.setOption(option);
+    window.addEventListener("resize",function(){
+      myChart.resize();
+    });
+  }
+  /*   */
+  function echarts_2() {
+    // 基于准备好的dom，初始化echarts实例
+    var myChart = echarts.init(document.getElementById('echart2'));
+    option = {
+      tooltip: {
+        trigger: 'item',
+        formatter: "{b} : {c} ({d}%)"
+      },
+      legend: {
+        top:'15%',
+        data: ['日志监控', '自定义监控项', '文件防篡改', '数据库','数据表', '接口'],
+        icon: 'circle',
+        textStyle: {
+          color: 'rgba(255,255,255,.6)',
+        }
+      },
+      calculable: true,
+      series: [{
+        name: '',
+        color: ['#62c98d', '#2f89cf', '#4cb9cf', '#53b666', '#62c98d', '#205acf', '#c9c862', '#c98b62', '#c962b9','#c96262'],
+        type: 'pie',
+        //起始角度，支持范围[0, 360]
+        startAngle: 0,
+        //饼图的半径，数组的第一项是内半径，第二项是外半径
+        radius: [51, 100],
+        //支持设置成百分比，设置成百分比时第一项是相对于容器宽度，第二项是相对于容器高度
+        center: ['50%', '45%'],
+        //是否展示成南丁格尔图，通过半径区分数据大小。可选择两种模式：
+        // 'radius' 面积展现数据的百分比，半径展现数据的大小。
+        //  'area' 所有扇区面积相同，仅通过半径展现数据大小
+        roseType: 'area',
+        //是否启用防止标签重叠策略，默认开启，圆环图这个例子中需要强制所有标签放在中心位置，可以将该值设为 false。
+        avoidLabelOverlap: false,
+        label: {
+          normal: {
+            show: true,
+            //  formatter: '{c}辆'
+          },
+          emphasis: {
+            show: true
+          }
+        },
+        labelLine: {
+          normal: {
+            show: true,
+            length2: 1,
+          },
+          emphasis: {
+            show: true
+          }
+        },
+        data: [
+          {value: fileWarnSize,name: '日志监控',},
+          {value: customInfoSize,name: '自定义监控项',},
+          {value: fileSafeSize,name: '文件防篡改',},
+          {value: dbInfoSize,name: '数据库',},
+          {value: dbTableSize,name: '数据表',},
+          {value: heathSize,name: '接口',},
+          {value: 0, name: "",label: {show: false},labelLine: {show: false}},
+          {value: 0, name: "",label: {show: false},labelLine: {show: false}},
+          {value: 0, name: "",label: {show: false},labelLine: {show: false}},
+          {value: 0, name: "",label: {show: false},labelLine: {show: false}},
+          {value: 0, name: "",label: {show: false},labelLine: {show: false}},
+        ]
+      }]
+    };
+
+    // 使用刚指定的配置项和数据显示图表。
+    myChart.setOption(option);
+    window.addEventListener("resize",function(){
+      myChart.resize();
+    });
+  }
+  function echarts_3() {
+    // 基于准备好的dom，初始化echarts实例
+    var myChart = echarts.init(document.getElementById('echart3'));
+    option = {
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: {
+          lineStyle: {
+            color: '#57617B'
+          }
+        }
+      },
+      legend: {
+        //icon: 'vertical',
+        data: ['响应时间(ms)'],
+        //align: 'center',
+        // right: '35%',
+        top:'0',
+        textStyle: {
+          color: "#fff"
+        },
+        // itemWidth: 15,
+        // itemHeight: 15,
+        itemGap: 20,
+      },
+      grid: {
+        left: '0',
+        right: '20',
+        top:'10',
+        bottom: '20',
+        containLabel: true
+      },
+      xAxis: [{
+        type: 'category',
+        boundaryGap: false,
+        axisLabel: {
+          show: true,
+          textStyle: {
+            color: 'rgba(255,255,255,.6)'
+          }
+        },
+        axisLine: {
+          lineStyle: {
+            color: 'rgba(255,255,255,.1)'
+          }
+        },
+        data: takeFirst20NameList
+      }],
+      yAxis: [{
+        axisLabel: {
+          show: true,
+          textStyle: {
+            color: 'rgba(255,255,255,.6)'
+          }
+        },
+        axisLine: {
+          lineStyle: {
+            color: 'rgba(255,255,255,.1)'
+          }
+        },
+        splitLine: {
+          show: false
+        }
+      }],
+      series: [ {
+        name: '响应时间(ms)',
+        type: 'line',
+        smooth: true,
+        symbol: 'circle',
+        symbolSize: 5,
+        showSymbol: false,
+        lineStyle: {
+          normal: {
+            width: 2
+          }
+        },
+        areaStyle: {
+          normal: {
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+              offset: 0,
+              color: 'rgba(39, 122,206, 0.3)'
+            }, {
+              offset: 0.8,
+              color: 'rgba(39, 122,206, 0)'
+            }], false),
+            shadowColor: 'rgba(0, 0, 0, 0.1)',
+            shadowBlur: 10
+          }
+        },
+        itemStyle: {
+          normal: {
+            color: '#277ace',
+            borderColor: 'rgba(0,136,212,0.2)',
+            borderWidth: 12
+          }
+        },
+        data: takeFirst20ValList
+      }]
+    };
+    // 使用刚指定的配置项和数据显示图表。
+    myChart.setOption(option);
+    window.addEventListener("resize",function(){
+      myChart.resize();
+    });
+  }
+  function echarts_4() {
+    // 基于准备好的dom，初始化echarts实例
+    var myChart = echarts.init(document.getElementById('echart4'));
+    option = {
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: {
+          lineStyle: {
+            color: '#57617B'
+          }
+        }
+      },
+      "legend": {
+        "data": [
+          {"name": "CPU使用率%"},
+          {"name": "内存使用率%"},
+          {"name": "运行进程数量"}
+        ],
+        "top": "0%",
+        "textStyle": {
+          "color": "rgba(255,255,255,0.9)"//图例文字
+        }
+      },
+      "xAxis": [
+        {
+          "type": "category",
+          data: resultListCpuTime,
+          axisLine: { lineStyle: {color: "rgba(255,255,255,.1)"}},
+          axisLabel:  { textStyle: {color: "rgba(255,255,255,.6)", fontSize: '14', },
+          },
+        },
+      ],
+      "yAxis": [
+        {
+          "type": "value",
+          "name": "百分比",
+          "min": 0,
+          "max": 100,
+          "interval": 10,
+          "axisLabel": {
+            "show": true,
+          },
+          splitLine: {
+            show: false
+          },
+          axisLine: {lineStyle: {color: 'rgba(255,255,255,.4)'}},//左线色
+        },
+        {
+          "type": "value",
+          "name": "运行进程数量",
+          "show": true,
+          "axisLabel": {
+            "show": true,
+          },
+          splitLine: {
+            show: false
+          },
+          axisLine: {lineStyle: {color: 'rgba(255,255,255,.4)'}}
+        },
+      ],
+      "grid": {
+        "top": "10%",
+        "right":"30",
+        "bottom":"30",
+        "left":"30",
+      },
+      "series": [
+        {
+          "name": "CPU使用率%",
+          "type": "bar",
+          "data": resultListCpuData,
+          "barWidth": "auto",
+          "itemStyle": {
+            "normal": {
+              "color": {
+                "type": "linear",
+                "x": 0,
+                "y": 0,
+                "x2": 0,
+                "y2": 1,
+                "colorStops": [
+                  {
+                    "offset": 0,
+                    "color": "#609db8"
+                  },
+                  {
+                    "offset": 1,
+                    "color": "#609db8"
+                  }
+                ],
+                "globalCoord": false
+              }
+            }
+          }
+        },
+        {
+          "name": "内存使用率%",
+          "type": "bar",
+          "data": resultListMemData,
+          "barWidth": "auto",
+          "itemStyle": {
+            "normal": {
+              "color": {
+                "type": "linear",
+                "x": 0,
+                "y": 0,
+                "x2": 0,
+                "y2": 1,
+                "colorStops": [
+                  {
+                    "offset": 0,
+                    "color": "#66b8a7"
+                  },
+                  {
+                    "offset": 1,
+                    "color": "#66b8a7"
+                  }
+                ],
+                "globalCoord": false
+              }
+            }
+          },
+          "barGap": "0"
+        },
+        {
+          "name": "运行进程数量",
+          "type": "line",
+          "yAxisIndex": 1,
+          "data": resultListProcsData,
+          lineStyle: {
+            normal: {
+              width: 2
+            },
+          },
+          "itemStyle": {
+            "normal": {
+              "color": "#cdba00",
+            }
+          },
+          "smooth": true
+        }
+      ]
+    };
+    // 使用刚指定的配置项和数据显示图表。
+    myChart.setOption(option);
+    window.addEventListener("resize",function(){
+      myChart.resize();
+    });
+  }
+
+  function echarts_5() {
+    // 基于准备好的dom，初始化echarts实例
+    var myChart = echarts.init(document.getElementById('echart5'));
+// 颜色
+    var lightBlue = {
+      type: 'linear',
+      x: 0,
+      y: 0,
+      x2: 0,
+      y2: 1,
+      colorStops: [{
+        offset: 0,
+        color: 'rgba(41, 121, 255, 1)'
+      }, {
+        offset: 1,
+        color: 'rgba(0, 192, 255, 1)'
+      }],
+      globalCoord: false
+    }
+
+    var option = {
+      tooltip: {
+        show: false
+      },
+      grid: {
+        top: '0%',
+        left: '65',
+        right: '14%',
+        bottom: '0%',
+      },
+      xAxis: {
+        min: 0,
+        max: 100,
+        splitLine: {
+          show: false
+        },
+        axisTick: {
+          show: false
+        },
+        axisLine: {
+          show: false
+        },
+        axisLabel: {
+          show: false
+        }
+      },
+      yAxis: {
+        data: ['主机', '进程', '端口','防篡改','自定义监控项','Docker','接口','数据库','数据表','PING','SNMP'],
+        //offset: 15,
+        axisTick: {
+          show: false
+        },
+        axisLine: {
+          show: false
+        },
+        axisLabel: {
+          color: 'rgba(255,255,255,.6)',
+          fontSize: 14
+        }
+      },
+      series: [{
+        type: 'bar',
+        label: {
+          show: true,
+          zlevel: 10000,
+          position: 'right',
+          padding: 10,
+          color: '#49bcf7',
+          fontSize: 14,
+          formatter: '{c}%'
+        },
+        itemStyle: {
+          color:'#49bcf7'
+        },
+        barWidth: '15',
+        data: [hostOnLinePer, appOnLinePer, portOnLinePer, fileSafeOnLinePer, customInfoOnLinePer, dockerOnLinePer, heathOnLinePer, dbInfoOnLinePer, dbTableOnLinePer, dceOnLinePer, snmpOnLinePer,100],
+        z: 10
+      }, {
+        type: 'bar',
+        barGap: '-100%',
+        itemStyle: {
+          color:'#fff',
+          opacity: 0.1
+        },
+        barWidth: '15',
+        data: [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100],
+        z: 5
+      }],
+    };
+    // 使用刚指定的配置项和数据显示图表。
+    myChart.setOption(option);
+    window.addEventListener("resize",function(){
+      myChart.resize();
+    });
+  }
+
+
+  function zb1() {
+    // 基于准备好的dom，初始化echarts实例
+    var myChart = echarts.init(document.getElementById('zb1'));
+    var v1=(100-maxCpuInfo)
+    var v2=maxCpuInfo
+    var v3=100
+    option = {
+      series: [{
+        type: 'pie',
+        radius: ['60%', '70%'],
+        color:'#49bcf7',
+        label: {
+          normal: {
+            position: 'center'
+          }
+        },
+        data: [{
+          value: v2,
+          name: 'CPU使用率%最高值',
+          label: {
+            normal: {
+              formatter: v2 +'',
+              textStyle: {
+                fontSize: 20,
+                color:'#fff',
+              }
+            }
+          }
+        }, {
+          value: v1,
+          name: '最高%',
+          label: {
+            normal: {
+              formatter : function (params){
+                return '最高%'
+              },
+              textStyle: {
+                color: '#aaa',
+                fontSize: 12
+              }
+            }
+          },
+          itemStyle: {
+            normal: {
+              color: 'rgba(255,255,255,.2)'
+            },
+            emphasis: {
+              color: '#fff'
+            }
+          },
+        }]
+      }]
+    };
+    myChart.setOption(option);
+    window.addEventListener("resize",function(){
+      myChart.resize();
+    });
+  }
+  function zb2() {
+    // 基于准备好的dom，初始化echarts实例
+    var myChart = echarts.init(document.getElementById('zb2'));
+    var v1=avgCpuInfo
+    var v2=(100-avgCpuInfo)
+    var v3=100
+    option = {
+
+//animation: false,
+      series: [{
+        type: 'pie',
+        radius: ['60%', '70%'],
+        color:'#cdba00',
+        label: {
+          normal: {
+            position: 'center'
+          }
+        },
+        data: [{
+          value: v1,
+          name: 'CPU使用率%平均值',
+          label: {
+            normal: {
+              formatter: v1 +'',
+              textStyle: {
+                fontSize: 20,
+                color:'#fff',
+              }
+            }
+          }
+        }, {
+          value: v2,
+          name: '平均%',
+          label: {
+            normal: {
+              formatter : function (params){
+                return '平均%'
+              },
+              textStyle: {
+                color: '#aaa',
+                fontSize: 12
+              }
+            }
+          },
+          itemStyle: {
+            normal: {
+              color: 'rgba(255,255,255,.2)'
+            },
+            emphasis: {
+              color: '#fff'
+            }
+          },
+        }]
+      }]
+    };
+    myChart.setOption(option);
+    window.addEventListener("resize",function(){
+      myChart.resize();
+    });
+  }
+  /*   */
+  function zb3() {
+    // 基于准备好的dom，初始化echarts实例
+    var myChart = echarts.init(document.getElementById('zb3'));
+    var v1=(100-minCpuInfo)
+    var v2=minCpuInfo
+    var v3=100
+    option = {
+      series: [{
+        type: 'pie',
+        radius: ['60%', '70%'],
+        color:'#62c98d',
+        label: {
+          normal: {
+            position: 'center'
+          }
+        },
+        data: [{
+          value: v2,
+          name: 'CPU使用率%最低值',
+          label: {
+            normal: {
+              formatter: v2 +'',
+              textStyle: {
+                fontSize: 20,
+                color:'#fff',
+              }
+            }
+          }
+        }, {
+          value: v1,
+          name: '最低%',
+          label: {
+            normal: {
+              formatter : function (params){
+                return '最低%'
+              },
+              textStyle: {
+                color: '#aaa',
+                fontSize: 12
+              }
+            }
+          },
+          itemStyle: {
+            normal: {
+              color: 'rgba(255,255,255,.2)'
+            },
+            emphasis: {
+              color: '#fff'
+            }
+          },
+        }]
+      }]
+    };
+    myChart.setOption(option);
+    window.addEventListener("resize",function(){
+      myChart.resize();
+    });
+  }
+
+
+  const tipInfoMsg = {{ (tipInfoMsg) | tojson }};
+  if(tipInfoMsg!=''  && tipInfoMsg!=null){
+    //toastr提示框延时10s后消失
+    toastr.options.timeOut = 10000;
+    toastr.success("<span style='font-size:16px;color:#fff'>"+tipInfoMsg+"</span>");
+  }
+</script>
+
+<script>
+  const dapingRefreshTimes = {{ (dapingRefreshTimes) | tojson }};
+  var t = null;
+  t = setTimeout(time,1000);//開始运行
+  function time()
+  {
+    clearTimeout(t);//清除定时器
+    dt = new Date();
+    var y=dt.getFullYear();
+    var mt=dt.getMonth()+1;
+    var day=dt.getDate();
+    var h=dt.getHours();//获取时
+    var m=dt.getMinutes();//获取分
+    var s=dt.getSeconds();//获取秒
+    document.getElementById("showTime").innerHTML = y+"年"+mt+"月"+day+"日-"+h+"时"+m+"分"+s+"秒";
+    t = setTimeout(time,1000); //设定定时器，循环运行
+  }
+
+  function reload() {
+    window.location.reload();
+  }
+  setTimeout(reload,dapingRefreshTimes);
+
+</script>
+</body>
+</html>

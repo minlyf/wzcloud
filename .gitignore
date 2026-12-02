@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 运行时数据库（含内网真实主机信息与密码哈希，禁止入库）
+server/*.db
+server/*.db-shm
+server/*.db-wal
+server/wgclone-backup-*.db
+
+# 日志
+*.log
+agent/log/
+server-*.log
+
+# VictoriaMetrics（第三方二进制，按 README 命令自行下载；数据目录不入库）
+tsdb/vmdata/
+tsdb/*.zip
+tsdb/victoria-metrics-*
+
+# 本地工作区临时数据（备份库/压测脚本产物/调试文件）
+.workbuddy/
+
+# 编辑遗留备份
+*.bak

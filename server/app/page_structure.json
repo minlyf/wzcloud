@@ -1,0 +1,1267 @@
+{
+ "agentRunState_list.html": {
+  "columns": [
+   "序号",
+   "系统",
+   "IP",
+   "主机名称",
+   "累计在线时长",
+   "累计离线时长",
+   "最后在线时间",
+   "标签",
+   "统计开始时间",
+   "操作"
+  ],
+  "fields": [
+   "groupId",
+   "hostname",
+   "checkall",
+   "id",
+   "bindIp"
+  ],
+  "buttons": [
+   "批量修改Agent配置参数",
+   "导出Excel",
+   "全部",
+   "在线",
+   "已离线",
+   "删除",
+   "查询",
+   "重置",
+   "关 闭",
+   "保 存"
+  ]
+ },
+ "appExceptionInfo_list.html": {
+  "columns": [
+   "序号",
+   "IP",
+   "进程名称",
+   "PID",
+   "内存",
+   "CPU%",
+   "启动时间",
+   "读取",
+   "写入",
+   "线程数",
+   "连接数",
+   "所有者",
+   "状态",
+   "添加时间",
+   "操作"
+  ],
+  "fields": [
+   "hostname",
+   "checkall"
+  ],
+  "buttons": [
+   "删除",
+   "查询",
+   "重置"
+  ]
+ },
+ "appInfo_list.html": {
+  "columns": [
+   "序号",
+   "IP",
+   "进程名称",
+   "PID",
+   "内存",
+   "CPU%",
+   "启动时间",
+   "读取",
+   "写入",
+   "线程数",
+   "连接数",
+   "所有者",
+   "监控状态",
+   "更新时间",
+   "标签",
+   "告警级别",
+   "操作"
+  ],
+  "fields": [
+   "groupId",
+   "hostname",
+   "checkall",
+   "ids"
+  ],
+  "buttons": [
+   "全部",
+   "在线",
+   "已离线",
+   "开始监控",
+   "停止监控",
+   "删除",
+   "设置标签",
+   "添加",
+   "批量添加",
+   "查询",
+   "重置",
+   "关 闭",
+   "保 存"
+  ]
+ },
+ "customInfo_list.html": {
+  "columns": [
+   "序号",
+   "IP",
+   "监控项名称",
+   "监控项指令",
+   "告警表达式",
+   "结果值",
+   "监控项状态",
+   "监控状态",
+   "更新时间",
+   "标签",
+   "告警级别",
+   "操作"
+  ],
+  "fields": [
+   "groupId",
+   "hostname",
+   "checkall",
+   "ids"
+  ],
+  "buttons": [
+   "全部",
+   "正常",
+   "异常",
+   "开始监控",
+   "停止监控",
+   "删除",
+   "设置标签",
+   "添加",
+   "批量添加",
+   "查询",
+   "重置",
+   "关 闭",
+   "保 存"
+  ]
+ },
+ "daping_list.html": {
+  "columns": [],
+  "fields": [],
+  "buttons": []
+ },
+ "dash_main.html": {
+  "columns": [],
+  "fields": [],
+  "buttons": []
+ },
+ "dbInfo_list.html": {
+  "columns": [
+   "序号",
+   "数据库类型",
+   "数据库名称",
+   "连接状态",
+   "连接用时",
+   "更新时间",
+   "标签",
+   "告警级别",
+   "监控状态",
+   "操作"
+  ],
+  "fields": [
+   "groupId",
+   "aliasName",
+   "checkall",
+   "ids",
+   "idSourceAccount",
+   "resourceType",
+   "account"
+  ],
+  "buttons": [
+   "全部",
+   "在线",
+   "已离线",
+   "开始监控",
+   "停止监控",
+   "删除",
+   "设置标签",
+   "添加",
+   "查询",
+   "重置",
+   "关 闭",
+   "保 存"
+  ]
+ },
+ "dbTable_list.html": {
+  "columns": [
+   "序号",
+   "数据库",
+   "数据表名称",
+   "监控结果",
+   "告警表达式",
+   "SQL执行用时",
+   "数据状态",
+   "监控状态",
+   "更新时间",
+   "告警级别",
+   "操作"
+  ],
+  "fields": [
+   "dbInfoId",
+   "remark",
+   "checkall"
+  ],
+  "buttons": [
+   "全部",
+   "在线",
+   "异常",
+   "开始监控",
+   "停止监控",
+   "删除",
+   "添加",
+   "查询",
+   "重置"
+  ]
+ },
+ "dceInfo_list.html": {
+  "columns": [
+   "序号",
+   "IP",
+   "响应时间",
+   "备注",
+   "监控状态",
+   "更新时间",
+   "标签",
+   "告警级别",
+   "操作"
+  ],
+  "fields": [
+   "groupId",
+   "hostname",
+   "checkall",
+   "ids",
+   "id",
+   "orderNum",
+   "pingListHideCols",
+   "idSourceAccount",
+   "resourceType",
+   "account"
+  ],
+  "buttons": [
+   "导入监控主机",
+   "全部",
+   "在线",
+   "已离线",
+   "开始监控",
+   "停止监控",
+   "删除",
+   "设置标签",
+   "添加",
+   "导出Excel",
+   "查询",
+   "重置",
+   "关 闭",
+   "保 存",
+   "保存"
+  ]
+ },
+ "dockerInfo_list.html": {
+  "columns": [
+   "序号",
+   "IP",
+   "DOCKER名称",
+   "内存使用",
+   "容器NAMES",
+   "创建时间",
+   "容器大小",
+   "容器端口",
+   "容器状态",
+   "监控状态",
+   "更新时间",
+   "标签",
+   "告警级别",
+   "操作"
+  ],
+  "fields": [
+   "groupId",
+   "hostname",
+   "checkall",
+   "ids"
+  ],
+  "buttons": [
+   "全量DOCKER容器",
+   "全部",
+   "在线",
+   "已离线",
+   "开始监控",
+   "停止监控",
+   "删除",
+   "设置标签",
+   "添加",
+   "批量添加",
+   "查询",
+   "重置",
+   "关 闭",
+   "保 存"
+  ]
+ },
+ "equipment_list.html": {
+  "columns": [
+   "序号",
+   "资产名称",
+   "规格说明",
+   "标签",
+   "资产编码",
+   "采购日期",
+   "维保到期",
+   "使用部门",
+   "使用人员",
+   "添加时间",
+   "操作"
+  ],
+  "fields": [
+   "groupId",
+   "name",
+   "checkall",
+   "ids",
+   "idSourceAccount",
+   "resourceType",
+   "account"
+  ],
+  "buttons": [
+   "复制",
+   "删除",
+   "设置标签",
+   "添加",
+   "导出Excel",
+   "查询",
+   "重置",
+   "关 闭",
+   "保 存"
+  ]
+ },
+ "fileSafe_list.html": {
+  "columns": [
+   "序号",
+   "IP",
+   "文件名称",
+   "文件类型",
+   "文件路径",
+   "最后修改时间",
+   "文件状态",
+   "监控状态",
+   "更新时间",
+   "标签",
+   "告警级别",
+   "操作"
+  ],
+  "fields": [
+   "groupId",
+   "hostname",
+   "checkall",
+   "ids"
+  ],
+  "buttons": [
+   "全部",
+   "在线",
+   "已离线",
+   "开始监控",
+   "停止监控",
+   "删除",
+   "设置标签",
+   "添加",
+   "批量添加",
+   "查询",
+   "重置",
+   "关 闭",
+   "保 存"
+  ]
+ },
+ "fileWarnInfo_list.html": {
+  "columns": [
+   "序号",
+   "IP",
+   "日志文件",
+   "告警记录",
+   "体积",
+   "扫描行数",
+   "监控状态",
+   "备注",
+   "更新时间",
+   "告警级别",
+   "操作"
+  ],
+  "fields": [
+   "hostname",
+   "checkall"
+  ],
+  "buttons": [
+   "开始监控",
+   "停止监控",
+   "删除",
+   "添加",
+   "批量添加",
+   "查询",
+   "重置"
+  ]
+ },
+ "ftpInfo_list.html": {
+  "columns": [
+   "序号",
+   "IP",
+   "类型",
+   "端口",
+   "连接耗时",
+   "名称",
+   "监控状态",
+   "更新时间",
+   "标签",
+   "告警级别",
+   "操作"
+  ],
+  "fields": [
+   "groupId",
+   "ftpHost",
+   "checkall",
+   "ids",
+   "idSourceAccount",
+   "resourceType",
+   "account"
+  ],
+  "buttons": [
+   "全部",
+   "在线",
+   "已离线",
+   "开始监控",
+   "停止监控",
+   "删除",
+   "设置标签",
+   "添加",
+   "查询",
+   "重置",
+   "关 闭",
+   "保 存"
+  ]
+ },
+ "heathMonitor_list.html": {
+  "columns": [
+   "序号",
+   "服务名称",
+   "请求方式",
+   "响应状态",
+   "响应时间",
+   "响应Body",
+   "监控状态",
+   "更新时间",
+   "标签",
+   "告警级别",
+   "操作"
+  ],
+  "fields": [
+   "heathStatus",
+   "groupId",
+   "appName",
+   "checkall",
+   "ids",
+   "idSourceAccount",
+   "resourceType",
+   "account"
+  ],
+  "buttons": [
+   "开始监控",
+   "停止监控",
+   "删除",
+   "设置标签",
+   "添加",
+   "查询",
+   "重置",
+   "关 闭",
+   "保 存"
+  ]
+ },
+ "hostGroup_list.html": {
+  "columns": [
+   "序号",
+   "标签名称",
+   "备注",
+   "创建时间",
+   "操作"
+  ],
+  "fields": [
+   "groupName",
+   "checkall"
+  ],
+  "buttons": [
+   "删除",
+   "添加",
+   "查询",
+   "重置"
+  ]
+ },
+ "hostWarnDiy_list.html": {
+  "columns": [
+   "序号",
+   "IP",
+   "主机离线告警",
+   "CPU告警",
+   "内存告警",
+   "磁盘告警",
+   "上行速率告警",
+   "下行速率告警",
+   "是否停止所有告警",
+   "是否启用配置",
+   "添加时间",
+   "操作"
+  ],
+  "fields": [
+   "hostname",
+   "checkall",
+   "idCopy",
+   "menuIds",
+   "idSourceAccount",
+   "resourceType",
+   "account"
+  ],
+  "buttons": [
+   "查看server配置",
+   "设置管理员菜单",
+   "复制",
+   "启用配置",
+   "停用配置",
+   "删除",
+   "添加",
+   "批量添加",
+   "查询",
+   "重置",
+   "关 闭",
+   "保 存"
+  ]
+ },
+ "ipmiTaskInfo_list.html": {
+  "columns": [
+   "序号",
+   "IP",
+   "IPMI监控名称",
+   "备注",
+   "监控状态",
+   "更新时间",
+   "标签",
+   "操作"
+  ],
+  "fields": [
+   "groupId",
+   "hostname",
+   "checkall",
+   "ids",
+   "idSourceAccount",
+   "resourceType",
+   "account"
+  ],
+  "buttons": [
+   "开始监控",
+   "停止监控",
+   "删除",
+   "设置标签",
+   "添加",
+   "批量添加",
+   "查询",
+   "重置",
+   "关 闭",
+   "保 存"
+  ]
+ },
+ "k8sMonitor_container.html": {
+  "columns": [
+   "序号",
+   "Container Name",
+   "Image",
+   "Restart Count",
+   "Started Time",
+   "Namespace",
+   "Pod Name",
+   "Node",
+   "集群名称",
+   "更新时间",
+   "操作"
+  ],
+  "fields": [
+   "dataType",
+   "namespaceParam",
+   "k8sName",
+   "checkall"
+  ],
+  "buttons": [
+   "删除",
+   "查询",
+   "重置"
+  ]
+ },
+ "k8sMonitor_deployment.html": {
+  "columns": [
+   "序号",
+   "Deployment Name",
+   "Create Time",
+   "Namespace",
+   "集群名称",
+   "更新时间"
+  ],
+  "fields": [
+   "dataType",
+   "k8sName",
+   "checkall"
+  ],
+  "buttons": [
+   "删除",
+   "查询",
+   "重置"
+  ]
+ },
+ "k8sMonitor_list.html": {
+  "columns": [
+   "序号",
+   "Service Name",
+   "Create Time",
+   "Namespace",
+   "集群名称",
+   "更新时间"
+  ],
+  "fields": [
+   "dataType",
+   "namespaceParam",
+   "k8sName",
+   "checkall"
+  ],
+  "buttons": [
+   "删除",
+   "查询",
+   "重置"
+  ]
+ },
+ "k8sMonitor_namespace.html": {
+  "columns": [
+   "序号",
+   "Namespace Name",
+   "Create Time",
+   "集群名称",
+   "更新时间"
+  ],
+  "fields": [
+   "dataType",
+   "k8sName",
+   "checkall"
+  ],
+  "buttons": [
+   "删除",
+   "查询",
+   "重置"
+  ]
+ },
+ "k8sMonitor_node.html": {
+  "columns": [
+   "序号",
+   "Node Name",
+   "IP",
+   "CPU",
+   "Memory",
+   "Pods",
+   "Images",
+   "Version",
+   "Storage",
+   "集群名称",
+   "更新时间"
+  ],
+  "fields": [
+   "dataType",
+   "k8sName",
+   "checkall"
+  ],
+  "buttons": [
+   "删除",
+   "查询",
+   "重置"
+  ]
+ },
+ "k8sMonitor_pod.html": {
+  "columns": [
+   "序号",
+   "Pod Name",
+   "IP",
+   "Create Time",
+   "Namespace",
+   "Node",
+   "Status",
+   "集群名称",
+   "更新时间"
+  ],
+  "fields": [
+   "dataType",
+   "namespaceParam",
+   "k8sName",
+   "checkall"
+  ],
+  "buttons": [
+   "删除",
+   "查询",
+   "重置"
+  ]
+ },
+ "k8sMonitor_service.html": {
+  "columns": [
+   "序号",
+   "Service Name",
+   "Create Time",
+   "Namespace",
+   "集群名称",
+   "更新时间"
+  ],
+  "fields": [
+   "dataType",
+   "namespaceParam",
+   "k8sName",
+   "checkall"
+  ],
+  "buttons": [
+   "删除",
+   "查询",
+   "重置"
+  ]
+ },
+ "kafkaMonitor_activemqList.html": {
+  "columns": [
+   "序号",
+   "自定义名称",
+   "版本",
+   "brokerUrl",
+   "队列名称",
+   "堆积消息数量",
+   "更新时间"
+  ],
+  "fields": [],
+  "buttons": []
+ },
+ "kafkaMonitor_list.html": {
+  "columns": [
+   "序号",
+   "名称",
+   "Bootstrap Servers",
+   "更新时间",
+   "操作"
+  ],
+  "fields": [],
+  "buttons": []
+ },
+ "kafkaMonitor_rabbitmqList.html": {
+  "columns": [
+   "序号",
+   "自定义名称",
+   "服务器IP",
+   "端口",
+   "用户名",
+   "密码",
+   "更新时间",
+   "操作"
+  ],
+  "fields": [],
+  "buttons": []
+ },
+ "kafkaMonitor_rocketMQList.html": {
+  "columns": [
+   "序号",
+   "自定义名称",
+   "服务器",
+   "更新时间",
+   "操作"
+  ],
+  "fields": [],
+  "buttons": []
+ },
+ "largeModel_list.html": {
+  "columns": [
+   "序号",
+   "日期",
+   "主机基础监控数据",
+   "主机磁盘使用率",
+   "主机全量进程",
+   "PING监控数据"
+  ],
+  "fields": [
+   "checkall",
+   "todo2"
+  ],
+  "buttons": [
+   "压缩下载"
+  ]
+ },
+ "log_list.html": {
+  "columns": [
+   "序号",
+   "摘要",
+   "日志类型",
+   "添加时间",
+   "操作"
+  ],
+  "fields": [
+   "state",
+   "startTime",
+   "hostname"
+  ],
+  "buttons": [
+   "导出Excel",
+   "全部",
+   "第三方告警",
+   "业务告警",
+   "告警恢复",
+   "系统操作",
+   "查询",
+   "重置",
+   "查看详情"
+  ]
+ },
+ "mailset_list.html": {
+  "columns": [],
+  "fields": [
+   "id",
+   "sendMail",
+   "fromMailName",
+   "fromPwd",
+   "smtpHost",
+   "smtpSSL",
+   "smtpPort",
+   "toMail",
+   "javaxMail"
+  ],
+  "buttons": [
+   "测试发送",
+   "暂停邮件"
+  ]
+ },
+ "nginxMonitor_toAddView.html": {
+  "columns": [],
+  "fields": [
+   "file"
+  ],
+  "buttons": [
+   "上传并检测"
+  ]
+ },
+ "passwdInfo_list.html": {
+  "columns": [
+   "序号",
+   "设备名称",
+   "标识",
+   "账号",
+   "密码",
+   "标签",
+   "备注",
+   "添加时间",
+   "操作"
+  ],
+  "fields": [
+   "groupId",
+   "hostname",
+   "checkall",
+   "ids",
+   "idSourceAccount",
+   "resourceType",
+   "account"
+  ],
+  "buttons": [
+   "复制",
+   "删除",
+   "设置标签",
+   "添加",
+   "导出Excel",
+   "查询",
+   "重置",
+   "关 闭",
+   "保 存"
+  ]
+ },
+ "portInfo_list.html": {
+  "columns": [
+   "序号",
+   "IP",
+   "Telnet IP",
+   "Telnet端口",
+   "端口类型",
+   "名称",
+   "端口状态",
+   "监控状态",
+   "更新时间",
+   "标签",
+   "告警级别",
+   "操作"
+  ],
+  "fields": [
+   "groupId",
+   "hostname",
+   "checkall",
+   "ids"
+  ],
+  "buttons": [
+   "全部",
+   "在线",
+   "已离线",
+   "开始监控",
+   "停止监控",
+   "删除",
+   "设置标签",
+   "添加",
+   "批量添加",
+   "查询",
+   "重置",
+   "关 闭",
+   "保 存"
+  ]
+ },
+ "powerEnvMonitor_list.html": {
+  "columns": [
+   "序号",
+   "名称",
+   "监测结果数据",
+   "更新时间",
+   "操作"
+  ],
+  "fields": [],
+  "buttons": []
+ },
+ "redisMonitor_list.html": {
+  "columns": [
+   "序号",
+   "名称",
+   "节点信息",
+   "端口",
+   "更新时间",
+   "操作"
+  ],
+  "fields": [],
+  "buttons": []
+ },
+ "report_list.html": {
+  "columns": [
+   "序号",
+   "报告摘要",
+   "标签",
+   "报告类型",
+   "添加时间",
+   "操作"
+  ],
+  "fields": [
+   "groupName",
+   "timePart"
+  ],
+  "buttons": [
+   "全部",
+   "月报",
+   "周报",
+   "日报",
+   "查询",
+   "重置"
+  ]
+ },
+ "scanIPMonitor_list.html": {
+  "columns": [
+   "序号",
+   "设备IP",
+   "响应时间",
+   "更新时间",
+   "网络名称"
+  ],
+  "fields": [
+   "scanName"
+  ],
+  "buttons": []
+ },
+ "serverBackupMonitor_list.html": {
+  "columns": [
+   "序号",
+   "IP"
+  ],
+  "fields": [],
+  "buttons": []
+ },
+ "shellInfo_list.html": {
+  "columns": [
+   "序号",
+   "指令名称",
+   "指令内容",
+   "指令状态",
+   "已执行/下发中",
+   "下发时间",
+   "更新时间",
+   "操作"
+  ],
+  "fields": [
+   "shellName",
+   "checkall"
+  ],
+  "buttons": [
+   "全部",
+   "正常",
+   "已取消",
+   "删除",
+   "添加",
+   "查询",
+   "重置"
+  ]
+ },
+ "shellNoteInfo_list.html": {
+  "columns": [
+   "序号",
+   "标题",
+   "添加时间",
+   "操作"
+  ],
+  "fields": [
+   "shellTitle",
+   "checkall",
+   "idSourceAccount",
+   "resourceType",
+   "account"
+  ],
+  "buttons": [
+   "删除",
+   "添加",
+   "查询",
+   "重置",
+   "关 闭",
+   "保 存"
+  ]
+ },
+ "snmpDeepInfo_list.html": {
+  "columns": [
+   "序号",
+   "设备IP",
+   "团体名称",
+   "SNMP端口",
+   "监控状态",
+   "备注",
+   "OID数量",
+   "更新时间",
+   "标签",
+   "告警级别",
+   "操作"
+  ],
+  "fields": [
+   "groupId",
+   "hostname",
+   "checkall",
+   "ids",
+   "idCopy",
+   "idSourceAccount",
+   "resourceType",
+   "account"
+  ],
+  "buttons": [
+   "全部",
+   "在线",
+   "已离线",
+   "复制",
+   "开始监控",
+   "停止监控",
+   "删除",
+   "设置标签",
+   "添加",
+   "查询",
+   "重置",
+   "关 闭",
+   "保 存"
+  ]
+ },
+ "snmpInfo_list.html": {
+  "columns": [
+   "序号",
+   "设备IP",
+   "上行流量",
+   "下行流量",
+   "CPU%",
+   "内存%",
+   "运行温度",
+   "运行时间",
+   "磁盘%",
+   "接口状态",
+   "监控状态",
+   "备注",
+   "更新时间",
+   "标签",
+   "告警级别",
+   "操作"
+  ],
+  "fields": [
+   "groupId",
+   "hostname",
+   "checkall",
+   "ids",
+   "idSourceAccount",
+   "resourceType",
+   "account"
+  ],
+  "buttons": [
+   "全部",
+   "在线",
+   "已离线",
+   "开始监控",
+   "停止监控",
+   "删除",
+   "设置标签",
+   "添加",
+   "查询",
+   "重置",
+   "关 闭",
+   "保 存"
+  ]
+ },
+ "systemInfo_systemInfoList.html": {
+  "columns": [
+   "序号",
+   "系统",
+   "IP",
+   "主机名称",
+   "内存%",
+   "CPU%",
+   "磁盘%",
+   "CPU核数",
+   "内存",
+   "下行速率",
+   "上行速率",
+   "系统负载",
+   "连接数量",
+   "进程数量",
+   "更新时间",
+   "标签",
+   "备注",
+   "操作"
+  ],
+  "fields": [
+   "groupId",
+   "hostname",
+   "checkall",
+   "id",
+   "remark",
+   "winConsole",
+   "ids",
+   "orderNum",
+   "hostListHideCols",
+   "idSourceAccount",
+   "resourceType",
+   "account"
+  ],
+  "buttons": [
+   "显示所有主机",
+   "自动刷新",
+   "全部",
+   "在线",
+   "已离线",
+   "删除",
+   "设置标签",
+   "导出Excel",
+   "查询",
+   "重置",
+   "关 闭",
+   "保 存",
+   "保存 & 连接",
+   "连 接",
+   "保存"
+  ]
+ },
+ "taskJobInfo_list.html": {
+  "columns": [
+   "序号",
+   "IP",
+   "计划任务名称",
+   "执行时间",
+   "执行指令",
+   "执行状态",
+   "最新执行时间",
+   "是否启用",
+   "添加时间",
+   "标签",
+   "操作"
+  ],
+  "fields": [
+   "groupId",
+   "hostname",
+   "checkall",
+   "ids",
+   "idSourceAccount",
+   "resourceType",
+   "account"
+  ],
+  "buttons": [
+   "启用任务",
+   "停止任务",
+   "删除",
+   "设置标签",
+   "添加",
+   "批量添加",
+   "查询",
+   "重置",
+   "关 闭",
+   "保 存"
+  ]
+ },
+ "tomcatMonitor_list.html": {
+  "columns": [
+   "序号",
+   "Tomcat名称",
+   "JVM空闲内存",
+   "JVM总内存",
+   "JVM最大内存",
+   "当前线程数",
+   "最大线程数",
+   "繁忙线程数",
+   "请求总数",
+   "最大处理时间",
+   "更新时间"
+  ],
+  "fields": [],
+  "buttons": []
+ },
+ "tuopu_tuopuListHost.html": {
+  "columns": [],
+  "fields": [
+   "groupId"
+  ],
+  "buttons": [
+   "全部",
+   "在线",
+   "已离线"
+  ]
+ },
+ "tuopu_tuopuListSnmp.html": {
+  "columns": [],
+  "fields": [
+   "groupId"
+  ],
+  "buttons": [
+   "全部",
+   "在线",
+   "已离线"
+  ]
+ },
+ "tuopu_tuopuListSnmpDeep.html": {
+  "columns": [],
+  "fields": [
+   "groupId"
+  ],
+  "buttons": [
+   "全部",
+   "在线",
+   "已离线"
+  ]
+ },
+ "tuopu_tuopuListSt.html": {
+  "columns": [],
+  "fields": [
+   "groupId"
+  ],
+  "buttons": [
+   "全部",
+   "在线",
+   "已离线"
+  ]
+ },
+ "warnScript_list.html": {
+  "columns": [],
+  "fields": [
+   "scriptContent"
+  ],
+  "buttons": [
+   "测试发送"
+  ]
+ }
+}

@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-11">
+      <div class="card card-primary">
+        <div class="card-header">
+          <h3 class="card-title">{{ '编辑' if record else '添加' }}{{ schema.title }}</h3>
+          <div class="float-sm-right"><a href="javascript:history.back()">返回上级</a></div>
+        </div>
+        <form role="form" id="form1" method="post" action="{{ res_base }}/save" enctype="multipart/form-data">
+          <input type="hidden" name="id" value="{{ record.id if record else '' }}"/>
+          <div class="card-body">
+            {% for fd in fields %}
+            <div class="form-group">
+              <label>{% if fd.required %}<font color="red">*</font>{% endif %}{{ fd.label }}
+                {% if fd.help %}<span class="text-muted">（{{ fd.help }}）</span>{% endif %}
+              </label>
+              {% set val = record.get(fd.name, '') if record else '' %}
+              {% if fd.type == 'text' %}
+              <input type="text" value="{{ val }}" autocomplete="off" class="form-control{% if fd.required %} validate[required]{% endif %}" name="{{ fd.name }}" id="{{ fd.name }}" placeholder="{{ fd.placeholder }}">
+              {% elif fd.type == 'password' %}
+              <input type="password" value="{{ val }}" autocomplete="off" class="form-control" name="{{ fd.name }}" id="{{ fd.name }}" placeholder="{{ fd.placeholder }}">
+              {% elif fd.type == 'textarea' %}
+              <textarea class="form-control{% if fd.required %} validate[required]{% endif %}" name="{{ fd.name }}" id="{{ fd.name }}" rows="3" placeholder="{{ fd.placeholder }}">{{ val }}</textarea>
+              {% elif fd.type == 'richtext' %}
+              <textarea class="form-control" name="{{ fd.name }}" id="{{ fd.name }}" rows="10">{{ val }}</textarea>
+              {% elif fd.type == 'file' %}
+              <div class="input-group">
+                <div class="custom-file">
+                  <input type="file" class="custom-file-input" name="{{ fd.name }}" id="{{ fd.name }}">
+                  <label class="custom-file-label" for="{{ fd.name }}">选择文件</label>
+                </div>
+              </div>
+              {% elif fd.type == 'radio' %}
+              <div class="input-group">
+                {% for ov, ol in fd.options %}
+                <div class="icheck-{% if loop.index == 1 %}primary{% elif loop.index == 2 %}danger{% else %}teal{% endif %} d-inline" {% if not loop.first %}style="margin-left:30px;"{% endif %}>
+                  <input type="radio" id="{{ fd.name }}{{ loop.index }}" name="{{ fd.name }}" value="{{ ov }}" {% if (val == ov) or (not val and loop.first) %}checked{% endif %}>
+                  <label for="{{ fd.name }}{{ loop.index }}"><span style="opacity:.70">{{ ol }}</span></label>
+                </div>
+                {% endfor %}
+              </div>
+              {% elif fd.type == 'select' %}
+              <select class="form-control select2{% if fd.required %} validate[required]{% endif %}" name="{{ fd.name }}" id="{{ fd.name }}">
+                <option value="">请选择</option>
+                {% for ov, ol in fd.options %}
+                <option value="{{ ov }}" {% if val == ov %}selected{% endif %}>{{ ol }}</option>
+                {% endfor %}
+              </select>
+              {% elif fd.type == 'select_host' %}
+              <select class="form-control select2{% if fd.required %} validate[required]{% endif %}" name="{{ fd.name }}" id="{{ fd.name }}">
+                <option value="">请选择</option>
+                {% for h in hosts %}
+                <option value="{{ h.hostname }}" {% if val == h.hostname %}selected{% endif %}>{{ h.hostname }} ({{ h.hostName }})</option>
+                {% endfor %}
+              </select>
+              {% elif fd.type == 'select_db' %}
+              <select class="form-control select2{% if fd.required %} validate[required]{% endif %}" name="{{ fd.name }}" id="{{ fd.name }}">
+                <option value="">请选择</option>
+                {% for d in dbs %}
+                <option value="{{ d.id }}" {% if val == d.id %}selected{% endif %}>{{ d.aliasName }}</option>
+                {% endfor %}
+              </select>
+              {% elif fd.type == 'duallist' %}
+              <select class="form-control duallistbox" name="{{ fd.name }}" id="{{ fd.name }}" multiple="multiple" size="8">
+                {% for h in hosts %}
+                <option value="{{ h.hostname }}" {% if val and h.hostname in val.split(',') %}selected{% endif %}>{{ h.hostname }} ({{ h.hostName }})</option>
+                {% endfor %}
+              </select>
+              {% endif %}
+            </div>
+            {% endfor %}
+            {% if schema.data_rows %}
+            <div id="dataFormList" class="form-group clearfix"></div>
+            <div class="form-group row">
+              <div class="col-12"><button type="button" onclick="addDataForm()" class="btn btn-primary btn-sm float-right"><i class="fa fa-plus-circle"></i> 添加一行</button>&nbsp;</div>
+            </div>
+            <input type="hidden" name="dataFromIndex" id="dataFromIndex"/>
+            {% endif %}
+          </div>
+          <div class="card-footer">
+            {% if res_key == 'dbInfo' %}
+            <button type="button" onclick="testConn()" class="btn btn-primary btn-sm" style="margin-right:10px;">连接测试</button>
+            {% endif %}
+            <button type="submit" class="btn btn-primary btn-sm" style="margin-right:10px;"><i class="fas fa-save"></i> 保 存</button>
+            <button type="button" onclick="goback()" class="btn bg-danger btn-sm"><i class="fas fa-backward"></i> 返 回</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% if schema.data_rows %}
+<!-- 动态添加一行数据 -->
+<div id="dataHideContent" style="display: none">
+  <div id="dataFrom_{num}" class="card card-primary card-outline">
+    <div class="card-body">
+      {% for dn, dl in schema.data_rows %}
+      <div class="form-group">
+        <label><font color="red">*</font><span>{{ dl }}</span></label>
+        <input type="text" autocomplete="off" class="validate[required,maxSize[200]] form-control" name="{{ dn }}_{num}" id="{{ dn }}_{num}">
+      </div>
+      {% endfor %}
+      <div class="form-group">
+        <div class="col-12"><button type="button" onclick="removeDiv('dataFrom_{num}')" class="btn bg-danger btn-sm float-right"><i class="far fa-trash-alt"></i> 删除</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+{% if schema.data_rows %}
+var dataFromIndex = 0;
+var appType = "1";
+function addDataForm(){
+  var html = $("#dataHideContent").html();
+  html = html.replace(/{num}/g, dataFromIndex);
+  {% if res_key == 'appInfo' %}
+  if(appType == '2'){ html = html.replace(/进程ID号/g, "PID文件路径"); }
+  if(appType == '3'){ html = html.replace(/进程ID号/g, "进程命令行的关键字符或进程名称"); }
+  {% endif %}
+  {% if res_key == 'dockerInfo' %}
+  if(appType == '2'){ html = html.replace(/CONTAINER ID/g, "CONTAINER NAME").replace(/完整ID/g, "NAME"); }
+  {% endif %}
+  $("#dataFormList").append(html);
+  $("#dataFromIndex").val(dataFromIndex);
+  dataFromIndex += 1;
+}
+{% if res_key in ['appInfo', 'dockerInfo'] %}
+$(function(){
+  $("input[name='appType']").on('ifChecked ifClicked change', function(){ appType = $(this).val(); });
+  $("input[name='dockerType']").on('ifChecked ifClicked change', function(){ appType = $(this).val(); });
+});
+{% endif %}
+{% endif %}
+$(function(){
+  $('.select2').select2({theme: 'bootstrap4'});
+  $('.duallistbox').bootstrapDualListbox({
+    infoText: '共 {0} 个主机', filterPlaceHolder: '搜索主机',
+    moveSelectedLabel: '移到右侧', moveAllLabel: '全部右移',
+    removeSelectedLabel: '移到左侧', removeAllLabel: '全部左移',
+    selectorMinimalHeight: 160
+  });
+  $('#form1').validationEngine({promptPosition: 'topRight', scroll: false});
+  bsCustomFileInput && bsCustomFileInput.init();
+});
+function testConn(){
+  var id = $('input[name=id]').val();
+  if(!id){ toastr.info('请先保存后再测试连接'); return; }
+  toastr.info('正在测试连接......');
+  $.ajax({url:'/dbInfo/testHeath?id=' + id, type:'GET', success:function(data){
+    if('success' == data){ toastr.success('连接数据库成功'); } else { toastr.error(data); }
+  }});
+}
+</script>
+<script src="/static/AdminLTE/plugins/bs-custom-file-input/bs-custom-file-input.min.js"></script>
+{% endblock %}

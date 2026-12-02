@@ -1,0 +1,2046 @@
+{
+ "appInfo": {
+  "fields": [
+   {
+    "name": "hostname",
+    "type": "select",
+    "label": "*监控主机（刚添加后，初始状态值会显示为0或空，这是因为agent需要3分钟来同步到信息，之后正常监控）",
+    "placeholder": ""
+   },
+   {
+    "name": "appType",
+    "type": "radio",
+    "label": "*获取进程方法",
+    "placeholder": ""
+   },
+   {
+    "name": "appPid",
+    "type": "text",
+    "label": "*进程ID号",
+    "placeholder": "输入进程ID号如9639"
+   },
+   {
+    "name": "appName",
+    "type": "text",
+    "label": "*进程名称",
+    "placeholder": "如LLM平台"
+   },
+   {
+    "name": "customShell",
+    "type": "textarea",
+    "label": "自动恢复指令（多条指令请换行输入）[指令不能包含敏感字符:rm ,mkfs, /dev/,:(){:|:&amp;};:,mv ,wget , install ,del ,delete ,format ,ren ,rd ,rd/s/q ,rmdir ]",
+    "placeholder": ""
+   },
+   {
+    "name": "dataFromIndex",
+    "type": "hidden",
+    "label": "",
+    "placeholder": ""
+   },
+   {
+    "name": "warnLevel",
+    "type": "radio",
+    "label": "*告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "active",
+    "type": "radio",
+    "label": "*监控状态",
+    "placeholder": ""
+   }
+  ],
+  "radios": {
+   "appType": [
+    [
+     "1",
+     "进程ID号"
+    ],
+    [
+     "2",
+     "PID文件路径"
+    ],
+    [
+     "3",
+     "进程命令行的关键字符或进程名称"
+    ]
+   ],
+   "warnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "active": [
+    [
+     "1",
+     "启用监控"
+    ],
+    [
+     "2",
+     "停止监控"
+    ]
+   ]
+  },
+  "selects": {
+   "hostname": [
+    [
+     "",
+     "请选择"
+    ]
+   ]
+  }
+ },
+ "dbInfo": {
+  "fields": [
+   {
+    "name": "aliasName",
+    "type": "text",
+    "label": "*数据库名称",
+    "placeholder": "如WZCLOUD数据库"
+   },
+   {
+    "name": "dbType",
+    "type": "select",
+    "label": "*数据库类型 （监控OpenGauss、Kingbase、Highgo数据库，请选择PostgreSQL。监控OceanBase、万里数据库、PolarDB、TiDB数据库，请选择MySQL。如果选择其他数据库，请使用server-backup监测）",
+    "placeholder": ""
+   },
+   {
+    "name": "dbUrl",
+    "type": "textarea",
+    "label": "*JDBC连接字符串（请替换IP，端口，数据库名称）",
+    "placeholder": "数据库连接字符串(请替换IP，端口，数据库名称)"
+   },
+   {
+    "name": "warnLevel",
+    "type": "radio",
+    "label": "*告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "active",
+    "type": "radio",
+    "label": "*监控状态",
+    "placeholder": ""
+   }
+  ],
+  "radios": {
+   "warnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "active": [
+    [
+     "1",
+     "启用监控"
+    ],
+    [
+     "2",
+     "停止监控"
+    ]
+   ]
+  },
+  "selects": {
+   "dbType": [
+    [
+     "mysql",
+     "MySQL"
+    ],
+    [
+     "oracle",
+     "Oracle"
+    ],
+    [
+     "postgresql",
+     "PostgreSQL"
+    ],
+    [
+     "sqlserver",
+     "SQLServer"
+    ],
+    [
+     "mariadb",
+     "MariaDB"
+    ],
+    [
+     "redis",
+     "Redis"
+    ],
+    [
+     "mongodb",
+     "MongoDB"
+    ],
+    [
+     "db2",
+     "DB2"
+    ],
+    [
+     "sqlite",
+     "SQLite"
+    ],
+    [
+     "clickhouse",
+     "ClickHouse"
+    ],
+    [
+     "dameng",
+     "达梦"
+    ],
+    [
+     "influxdb",
+     "InfluxDB 2"
+    ],
+    [
+     "other",
+     "其他数据库"
+    ]
+   ]
+  }
+ },
+ "dbTable": {
+  "fields": [
+   {
+    "name": "dbInfoId",
+    "type": "select",
+    "label": "*数据库",
+    "placeholder": ""
+   },
+   {
+    "name": "remark",
+    "type": "text",
+    "label": "*数据表名称",
+    "placeholder": "如统计订单总数"
+   },
+   {
+    "name": "whereVal",
+    "type": "textarea",
+    "label": "*统计SQL语句（不能输入sql敏感字符：execute ,update ,delete ,insert ,create ,drop ,alter ,rename ,modify ）",
+    "placeholder": ""
+   },
+   {
+    "name": "tableName",
+    "type": "text",
+    "label": "SQL执行结果的取值列名（系统会自动获取SQL查询结果的第一行的一列或多列值，多列名请用英文逗号隔开。如果查询结果只有一列，此处也可为空。查询结果可以是数字或字符串）",
+    "placeholder": "如：COUNT(*)"
+   },
+   {
+    "name": "resultExp",
+    "type": "text",
+    "label": "告警表达式（表达式成立时即告警，不成立不告警，如：(result + 10)>=100，其中result为固定写法，标识为上面的SQL执行结果值(系统会自动替换为数值)，注意表达式需为英文输入法拼写。如果取值多个，从左到右对应表达式变量依次为：result0,result1等）",
+    "placeholder": ""
+   },
+   {
+    "name": "warnLevel",
+    "type": "radio",
+    "label": "*告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "active",
+    "type": "radio",
+    "label": "*监控状态",
+    "placeholder": ""
+   },
+   {
+    "name": "remarkExt",
+    "type": "text",
+    "label": "备注",
+    "placeholder": ""
+   }
+  ],
+  "radios": {
+   "warnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "active": [
+    [
+     "1",
+     "启用监控"
+    ],
+    [
+     "2",
+     "停止监控"
+    ]
+   ]
+  },
+  "selects": {
+   "dbInfoId": [
+    [
+     "",
+     "请选择"
+    ]
+   ]
+  }
+ },
+ "dceInfo": {
+  "fields": [
+   {
+    "name": "hostname",
+    "type": "text",
+    "label": "*IP",
+    "placeholder": "输入IP，如：192.168.1.2"
+   },
+   {
+    "name": "remark",
+    "type": "text",
+    "label": "备注",
+    "placeholder": "如路由器"
+   },
+   {
+    "name": "orderNum",
+    "type": "text",
+    "label": "排序序号（可选，用于在列表页面排序，默认从大到小排序，数字可以重复）",
+    "placeholder": "用于在列表页面排序，数字越大，排序越靠前"
+   },
+   {
+    "name": "dataFromIndex",
+    "type": "hidden",
+    "label": "",
+    "placeholder": ""
+   },
+   {
+    "name": "warnLevel",
+    "type": "radio",
+    "label": "*告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "active",
+    "type": "radio",
+    "label": "*监控状态",
+    "placeholder": ""
+   }
+  ],
+  "radios": {
+   "warnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "active": [
+    [
+     "1",
+     "启用监控"
+    ],
+    [
+     "2",
+     "停止监控"
+    ]
+   ]
+  },
+  "selects": {}
+ },
+ "dockerInfo": {
+  "fields": [
+   {
+    "name": "hostname",
+    "type": "select",
+    "label": "*监控主机（添加docker后，agent需要3分钟来同步到信息，之后正常监控）",
+    "placeholder": ""
+   },
+   {
+    "name": "appType",
+    "type": "radio",
+    "label": "*获取DOCKER方法",
+    "placeholder": ""
+   },
+   {
+    "name": "dockerId",
+    "type": "text",
+    "label": "*CONTAINER ID （请输入docker容器的完整ID，查看命令：docker ps --no-trunc）",
+    "placeholder": "请输入docker容器的完整CONTAINER ID"
+   },
+   {
+    "name": "dockerName",
+    "type": "text",
+    "label": "*DOCKER名称",
+    "placeholder": "请输入自定义名称，如LLM平台"
+   },
+   {
+    "name": "dataFromIndex",
+    "type": "hidden",
+    "label": "",
+    "placeholder": ""
+   },
+   {
+    "name": "warnLevel",
+    "type": "radio",
+    "label": "*告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "active",
+    "type": "radio",
+    "label": "*监控状态",
+    "placeholder": ""
+   }
+  ],
+  "radios": {
+   "appType": [
+    [
+     "1",
+     "CONTAINER ID"
+    ],
+    [
+     "2",
+     "CONTAINER NAME"
+    ]
+   ],
+   "warnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "active": [
+    [
+     "1",
+     "启用监控"
+    ],
+    [
+     "2",
+     "停止监控"
+    ]
+   ]
+  },
+  "selects": {
+   "hostname": [
+    [
+     "",
+     "请选择"
+    ]
+   ]
+  }
+ },
+ "equipment": {
+  "fields": [
+   {
+    "name": "name",
+    "type": "text",
+    "label": "*资产名称",
+    "placeholder": ""
+   },
+   {
+    "name": "xinghao",
+    "type": "text",
+    "label": "规格说明",
+    "placeholder": ""
+   },
+   {
+    "name": "person",
+    "type": "text",
+    "label": "使用人员",
+    "placeholder": ""
+   },
+   {
+    "name": "gongyingshang",
+    "type": "text",
+    "label": "供应商",
+    "placeholder": ""
+   },
+   {
+    "name": "weibaoDate",
+    "type": "text",
+    "label": "维保到期时间",
+    "placeholder": ""
+   },
+   {
+    "name": "code",
+    "type": "text",
+    "label": "资产编码",
+    "placeholder": ""
+   },
+   {
+    "name": "dept",
+    "type": "text",
+    "label": "使用部门",
+    "placeholder": ""
+   },
+   {
+    "name": "caigouDate",
+    "type": "text",
+    "label": "采购日期",
+    "placeholder": ""
+   },
+   {
+    "name": "price",
+    "type": "text",
+    "label": "采购价格(元)",
+    "placeholder": ""
+   },
+   {
+    "name": "remark",
+    "type": "textarea",
+    "label": "备注",
+    "placeholder": ""
+   },
+   {
+    "name": "file",
+    "type": "file",
+    "label": "附件（请选择[jpg,jpeg,png,zip,log,tar.gz,doc,docx,ppt,pptx,xls,xlsx,pdf,txt,html]等类型的文件，上传文件体积不能大于100MB）",
+    "placeholder": "access.log"
+   },
+   {
+    "name": "hostname",
+    "type": "select",
+    "label": "监控主机（可选，用于和监控主机进行关联）",
+    "placeholder": ""
+   }
+  ],
+  "radios": {},
+  "selects": {
+   "hostname": [
+    [
+     "",
+     "请选择"
+    ]
+   ]
+  }
+ },
+ "fileSafe": {
+  "fields": [
+   {
+    "name": "hostname",
+    "type": "select",
+    "label": "*监控主机",
+    "placeholder": ""
+   },
+   {
+    "name": "fileIsDir",
+    "type": "radio",
+    "label": "*监控文件类型",
+    "placeholder": ""
+   },
+   {
+    "name": "fileName",
+    "type": "text",
+    "label": "*文件名称（添加完成10分钟后，系统开始持续监控文件）",
+    "placeholder": "请输入文件名称，如数据清洗程序包"
+   },
+   {
+    "name": "filePath",
+    "type": "text",
+    "label": "*文件或文件夹完整路径",
+    "placeholder": "如/usr/local/erp/erp-1.0.jar"
+   },
+   {
+    "name": "fileSign",
+    "type": "text",
+    "label": "文件的MD5字符串（大小写均可，Linux可以用命令[md5sum 文件名称]获取。如果是监控文件夹类型，此处不用输入）",
+    "placeholder": "如DF93E4175D4FE7198D957C21D9AC760A，大小写都可以"
+   },
+   {
+    "name": "customShell",
+    "type": "textarea",
+    "label": "自动恢复指令（多条指令请换行输入）[指令不能包含敏感字符:rm ,mkfs, /dev/,:(){:|:&amp;};:,mv ,wget , install ,del ,delete ,format ,ren ,rd ,rd/s/q ,rmdir ]",
+    "placeholder": ""
+   },
+   {
+    "name": "dataFromIndex",
+    "type": "hidden",
+    "label": "",
+    "placeholder": ""
+   },
+   {
+    "name": "warnLevel",
+    "type": "radio",
+    "label": "*告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "active",
+    "type": "radio",
+    "label": "*监控状态",
+    "placeholder": ""
+   }
+  ],
+  "radios": {
+   "fileIsDir": [
+    [
+     "1",
+     "文件夹"
+    ],
+    [
+     "2",
+     "文件"
+    ]
+   ],
+   "warnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "active": [
+    [
+     "1",
+     "启用监控"
+    ],
+    [
+     "2",
+     "停止监控"
+    ]
+   ]
+  },
+  "selects": {
+   "hostname": [
+    [
+     "",
+     "请选择"
+    ]
+   ]
+  }
+ },
+ "fileWarnInfo": {
+  "fields": [
+   {
+    "name": "hostname",
+    "type": "select",
+    "label": "*监控主机",
+    "placeholder": ""
+   },
+   {
+    "name": "filePath",
+    "type": "text",
+    "label": "*日志文件或文件夹完整路径",
+    "placeholder": "如:/usr/lcoal/nginx/log/access.log，或/usr/lcoal/nginx/log/，当为文件夹时每次扫描文件夹下的最新log文件"
+   },
+   {
+    "name": "warnChars",
+    "type": "textarea",
+    "label": "*告警关键字（多个关键字用英文逗号隔开，不区分大小写）",
+    "placeholder": "多个关键字用英文逗号隔开"
+   },
+   {
+    "name": "fileNamePrefix",
+    "type": "text",
+    "label": "日志文件名称需包含的关键字（当监控日志文件夹时，此处才会生效，用来标识文件夹下的日志文件名称里需要包含的关键字，只能填写一个关键字）",
+    "placeholder": ""
+   },
+   {
+    "name": "fileType",
+    "type": "radio",
+    "label": "日志文件类型（当监控日志文件夹时，此处设置才会生效）",
+    "placeholder": ""
+   },
+   {
+    "name": "remark",
+    "type": "text",
+    "label": "备注",
+    "placeholder": ""
+   },
+   {
+    "name": "customShell",
+    "type": "textarea",
+    "label": "自动处理指令（多条指令请换行输入）[指令不能包含敏感字符:rm ,mkfs, /dev/,:(){:|:&amp;};:,mv ,wget , install ,del ,delete ,format ,ren ,rd ,rd/s/q ,rmdir ]",
+    "placeholder": ""
+   },
+   {
+    "name": "warnLevel",
+    "type": "radio",
+    "label": "*告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "active",
+    "type": "radio",
+    "label": "*监控状态",
+    "placeholder": ""
+   }
+  ],
+  "radios": {
+   "fileType": [
+    [
+     "1",
+     ".log"
+    ],
+    [
+     "2",
+     ".txt"
+    ],
+    [
+     "3",
+     ".out"
+    ],
+    [
+     "4",
+     ".json"
+    ],
+    [
+     "5",
+     ".xml"
+    ],
+    [
+     "6",
+     "无后缀"
+    ]
+   ],
+   "warnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "active": [
+    [
+     "1",
+     "启用监控"
+    ],
+    [
+     "2",
+     "停止监控"
+    ]
+   ]
+  },
+  "selects": {
+   "hostname": [
+    [
+     "",
+     "请选择"
+    ]
+   ]
+  }
+ },
+ "ftpInfo": {
+  "fields": [
+   {
+    "name": "ftpName",
+    "type": "text",
+    "label": "*名称（FTP/SFTP名称）",
+    "placeholder": "如CA服务器"
+   },
+   {
+    "name": "ftpHost",
+    "type": "text",
+    "label": "*IP（FTP/SFTP服务器IP）",
+    "placeholder": "输入IP，如：192.168.1.2"
+   },
+   {
+    "name": "ftpType",
+    "type": "radio",
+    "label": "*FTP/SFTP类型",
+    "placeholder": ""
+   },
+   {
+    "name": "port",
+    "type": "text",
+    "label": "*端口（FTP/SFTP端口）",
+    "placeholder": "输入FTP端口，如：22"
+   },
+   {
+    "name": "userName",
+    "type": "text",
+    "label": "用户名（FTP/SFTP用户名）",
+    "placeholder": "输入FTP/SFTP用户名"
+   },
+   {
+    "name": "passwd",
+    "type": "password",
+    "label": "密码",
+    "placeholder": "输入FTP/SFTP密码"
+   },
+   {
+    "name": "warnLevel",
+    "type": "radio",
+    "label": "*告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "active",
+    "type": "radio",
+    "label": "*监控状态",
+    "placeholder": ""
+   }
+  ],
+  "radios": {
+   "ftpType": [
+    [
+     "FTP",
+     "FTP"
+    ],
+    [
+     "SFTP",
+     "SFTP"
+    ]
+   ],
+   "warnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "active": [
+    [
+     "1",
+     "启用监控"
+    ],
+    [
+     "2",
+     "停止监控"
+    ]
+   ]
+  },
+  "selects": {}
+ },
+ "heathMonitor": {
+  "fields": [
+   {
+    "name": "appName",
+    "type": "text",
+    "label": "*服务接口名称",
+    "placeholder": "输入服务接口名称"
+   },
+   {
+    "name": "heathUrl",
+    "type": "text",
+    "label": "*服务接口URL（URL需为http或https接口）",
+    "placeholder": "如http://192.168.1.1:9999/heath"
+   },
+   {
+    "name": "method",
+    "type": "radio",
+    "label": "*接口请求方式",
+    "placeholder": ""
+   },
+   {
+    "name": "headerKey",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "key"
+   },
+   {
+    "name": "headerValue",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "value"
+   },
+   {
+    "name": "headerKey2",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "key"
+   },
+   {
+    "name": "headerValue2",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "value"
+   },
+   {
+    "name": "headerKey3",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "key"
+   },
+   {
+    "name": "headerValue3",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "value"
+   },
+   {
+    "name": "headerKey4",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "key"
+   },
+   {
+    "name": "headerValue4",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "value"
+   },
+   {
+    "name": "headerKey5",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "key"
+   },
+   {
+    "name": "headerValue5",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "value"
+   },
+   {
+    "name": "postStr",
+    "type": "textarea",
+    "label": "Key：",
+    "placeholder": ""
+   },
+   {
+    "name": "formKey",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "key"
+   },
+   {
+    "name": "formValue",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "value"
+   },
+   {
+    "name": "formKey2",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "key"
+   },
+   {
+    "name": "formValue2",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "value"
+   },
+   {
+    "name": "formKey3",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "key"
+   },
+   {
+    "name": "formValue3",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "value"
+   },
+   {
+    "name": "formKey4",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "key"
+   },
+   {
+    "name": "formValue4",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "value"
+   },
+   {
+    "name": "formKey5",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "key"
+   },
+   {
+    "name": "formValue5",
+    "type": "text",
+    "label": "Key：",
+    "placeholder": "value"
+   },
+   {
+    "name": "resKeyword",
+    "type": "text",
+    "label": "响应内容需包含的关键字（含此关键字才判定接口正常，否则返回500错误，请尽量用字母数字标识）",
+    "placeholder": "响应内容需包含的关键字，可以为空"
+   },
+   {
+    "name": "resNoKeyword",
+    "type": "text",
+    "label": "响应内容不能包含的关键字（含此关键字则返回500错误，多个关键字用英文逗号隔开，请尽量用字母数字标识）",
+    "placeholder": "响应内容不能包含的关键字，可以为空"
+   },
+   {
+    "name": "warnLevel",
+    "type": "radio",
+    "label": "*告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "active",
+    "type": "radio",
+    "label": "*监控状态",
+    "placeholder": ""
+   }
+  ],
+  "radios": {
+   "method": [
+    [
+     "GET",
+     "GET"
+    ],
+    [
+     "POST",
+     "POST"
+    ]
+   ],
+   "warnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "active": [
+    [
+     "1",
+     "启用监控"
+    ],
+    [
+     "2",
+     "停止监控"
+    ]
+   ]
+  },
+  "selects": {}
+ },
+ "hostGroup": {
+  "fields": [
+   {
+    "name": "groupName",
+    "type": "text",
+    "label": "*标签名称（建议名称中不要包含空格字符）",
+    "placeholder": "请输入标签名称"
+   },
+   {
+    "name": "remark",
+    "type": "text",
+    "label": "备注",
+    "placeholder": "请输入备注"
+   }
+  ],
+  "radios": {},
+  "selects": {}
+ },
+ "hostWarnDiy": {
+  "fields": [
+   {
+    "name": "hostname",
+    "type": "select",
+    "label": "*监控主机",
+    "placeholder": ""
+   },
+   {
+    "name": "memWarnMail",
+    "type": "radio",
+    "label": "内存使用率的告警开关",
+    "placeholder": ""
+   },
+   {
+    "name": "memWarnLevel",
+    "type": "radio",
+    "label": "内存使用率的告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "memWarnVal",
+    "type": "text",
+    "label": "内存使用率%的告警值（超过此值即发送告警）",
+    "placeholder": "可为空，为空则会使用server配置文件中的对应告警项值"
+   },
+   {
+    "name": "cpuWarnMail",
+    "type": "radio",
+    "label": "CPU使用率的告警开关",
+    "placeholder": ""
+   },
+   {
+    "name": "cpuWarnLevel",
+    "type": "radio",
+    "label": "CPU使用率的告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "cpuWarnVal",
+    "type": "text",
+    "label": "CPU使用率%告警值（超过此值即发送告警）",
+    "placeholder": "可为空，为空则会使用server配置文件中的对应告警项值"
+   },
+   {
+    "name": "netConnectionsWarnMail",
+    "type": "radio",
+    "label": "主机连接数量的告警开关",
+    "placeholder": ""
+   },
+   {
+    "name": "netConnectionsWarnLevel",
+    "type": "radio",
+    "label": "主机连接数量的告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "netConnectionsWarnVal",
+    "type": "text",
+    "label": "主机连接数量告警值（超过此值即发送告警）",
+    "placeholder": "可为空，为空则会使用server配置文件中的对应告警项值"
+   },
+   {
+    "name": "upSpeedMail",
+    "type": "radio",
+    "label": "上行速率的告警开关",
+    "placeholder": ""
+   },
+   {
+    "name": "speedWarnLevel",
+    "type": "radio",
+    "label": "上行和下行传输速率的告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "upSpeedVal",
+    "type": "text",
+    "label": "上行速率最大告警值（单位KB/s，高于此值时发送告警）",
+    "placeholder": "可为空，为空则会使用server配置文件中的对应告警项值"
+   },
+   {
+    "name": "upSpeedMinVal",
+    "type": "text",
+    "label": "上行速率最小告警值（单位KB/s，低于此值时发送告警）",
+    "placeholder": "可为空，为空则会使用server配置文件中的对应告警项值"
+   },
+   {
+    "name": "downSpeedMail",
+    "type": "radio",
+    "label": "下行速率告警开关",
+    "placeholder": ""
+   },
+   {
+    "name": "downSpeedVal",
+    "type": "text",
+    "label": "下行速率最大告警值（单位KB/s，高于此值时发送告警）",
+    "placeholder": "可为空，为空则会使用server配置文件中的对应告警项值"
+   },
+   {
+    "name": "downSpeedMinVal",
+    "type": "text",
+    "label": "下行速率最小告警值（单位KB/s，低于此值时发送告警）",
+    "placeholder": "可为空，为空则会使用server配置文件中的对应告警项值"
+   },
+   {
+    "name": "cpuTemperatureWarnMail",
+    "type": "radio",
+    "label": "CPU温度的告警开关",
+    "placeholder": ""
+   },
+   {
+    "name": "cpuTemperatureWarnLevel",
+    "type": "radio",
+    "label": "CPU温度的告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "cpuTemperatureWarnVal",
+    "type": "text",
+    "label": "CPU温度告警值（单位℃，高于此值即发送告警）",
+    "placeholder": "可为空，为空则会使用server配置文件中的对应告警项值"
+   },
+   {
+    "name": "diskWarnMail",
+    "type": "radio",
+    "label": "磁盘使用率的告警开关",
+    "placeholder": ""
+   },
+   {
+    "name": "diskWarnLevel",
+    "type": "radio",
+    "label": "磁盘使用率的告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "diskBlock",
+    "type": "text",
+    "label": "不需要告警的磁盘（多个盘符用,隔开，如/boot,/dev。支持Ant路径匹配规则，如/dev/**。特殊符号用单引号，如'C:'）",
+    "placeholder": "可为空，为空则会使用server配置文件中的对应告警项值"
+   },
+   {
+    "name": "diskWarnVal",
+    "type": "text",
+    "label": "磁盘使用率%告警值（高于此值即发送告警，针对单个盘符设置）",
+    "placeholder": "可为空，为空则会使用server配置文件中的对应告警项值"
+   },
+   {
+    "name": "diskBlockSave",
+    "type": "text",
+    "label": "不需要采集和保存的磁盘（多个盘符用,隔开，如/boot,/dev。支持Ant路径匹配规则，如/dev/**。特殊符号用单引号，如'C:'）",
+    "placeholder": "可为空，为空则会使用server配置文件中的对应配置项值"
+   },
+   {
+    "name": "diskIoSpeedWarnMail",
+    "type": "radio",
+    "label": "磁盘IO读写速率的告警开关",
+    "placeholder": ""
+   },
+   {
+    "name": "diskIoSpeedWarnVal",
+    "type": "text",
+    "label": "磁盘IO读写速率的告警值（MB/s）（告警级别和磁盘使用率告警级别一致）",
+    "placeholder": "可为空，为空则会使用server配置文件中的对应告警项值"
+   },
+   {
+    "name": "smartWarnMail",
+    "type": "radio",
+    "label": "磁盘SMART检测的告警开关",
+    "placeholder": ""
+   },
+   {
+    "name": "smartWarnLevel",
+    "type": "radio",
+    "label": "磁盘SMART的告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "sysLoadWarnMail",
+    "type": "radio",
+    "label": "系统负载告警开关",
+    "placeholder": ""
+   },
+   {
+    "name": "sysLoadWarnLevel",
+    "type": "radio",
+    "label": "系统负载的告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "sysLoadWarnVal",
+    "type": "text",
+    "label": "系统负载告警值（以5分钟系统负载值为准进行告警，超过此值即发送告警）",
+    "placeholder": "可为空，为空则会使用server配置文件中的对应告警项值"
+   },
+   {
+    "name": "hostDownWarnMail",
+    "type": "radio",
+    "label": "主机离线告警开关",
+    "placeholder": ""
+   },
+   {
+    "name": "hostDownWarnLevel",
+    "type": "radio",
+    "label": "主机离线的告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "hostLoginWarnMail",
+    "type": "radio",
+    "label": "主机登录提醒通知开关",
+    "placeholder": ""
+   },
+   {
+    "name": "hostLoginWarnLevel",
+    "type": "radio",
+    "label": "主机登录提醒的告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "customWarnMail",
+    "type": "text",
+    "label": "告警接收邮箱",
+    "placeholder": "可为空"
+   },
+   {
+    "name": "customWarnAccountKey",
+    "type": "text",
+    "label": "告警用户标识",
+    "placeholder": "可为空"
+   },
+   {
+    "name": "hostBlockAllWarn",
+    "type": "radio",
+    "label": "是否停止该主机所有告警",
+    "placeholder": ""
+   },
+   {
+    "name": "hostDownWarnCount",
+    "type": "text",
+    "label": "主机连续几次不上报监控数据，判定离线",
+    "placeholder": "可为空"
+   },
+   {
+    "name": "active",
+    "type": "radio",
+    "label": "*是否启用以上自定义配置",
+    "placeholder": ""
+   },
+   {
+    "name": "remark",
+    "type": "text",
+    "label": "备注",
+    "placeholder": ""
+   }
+  ],
+  "radios": {
+   "memWarnMail": [
+    [
+     "yes",
+     "开启告警"
+    ],
+    [
+     "no",
+     "停止告警"
+    ]
+   ],
+   "memWarnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "cpuWarnMail": [
+    [
+     "yes",
+     "开启告警"
+    ],
+    [
+     "no",
+     "停止告警"
+    ]
+   ],
+   "cpuWarnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "netConnectionsWarnMail": [
+    [
+     "yes",
+     "开启告警"
+    ],
+    [
+     "no",
+     "停止告警"
+    ]
+   ],
+   "netConnectionsWarnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "upSpeedMail": [
+    [
+     "yes",
+     "开启告警"
+    ],
+    [
+     "no",
+     "停止告警"
+    ]
+   ],
+   "speedWarnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "downSpeedMail": [
+    [
+     "yes",
+     "开启告警"
+    ],
+    [
+     "no",
+     "停止告警"
+    ]
+   ],
+   "cpuTemperatureWarnMail": [
+    [
+     "yes",
+     "开启告警"
+    ],
+    [
+     "no",
+     "停止告警"
+    ]
+   ],
+   "cpuTemperatureWarnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "diskWarnMail": [
+    [
+     "yes",
+     "开启告警"
+    ],
+    [
+     "no",
+     "停止告警"
+    ]
+   ],
+   "diskWarnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "diskIoSpeedWarnMail": [
+    [
+     "yes",
+     "开启告警"
+    ],
+    [
+     "no",
+     "停止告警"
+    ]
+   ],
+   "smartWarnMail": [
+    [
+     "yes",
+     "开启告警"
+    ],
+    [
+     "no",
+     "停止告警"
+    ]
+   ],
+   "smartWarnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "sysLoadWarnMail": [
+    [
+     "yes",
+     "开启告警"
+    ],
+    [
+     "no",
+     "停止告警"
+    ]
+   ],
+   "sysLoadWarnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "hostDownWarnMail": [
+    [
+     "yes",
+     "开启告警"
+    ],
+    [
+     "no",
+     "停止告警"
+    ]
+   ],
+   "hostDownWarnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "hostLoginWarnMail": [
+    [
+     "yes",
+     "开启告警"
+    ],
+    [
+     "no",
+     "停止告警"
+    ]
+   ],
+   "hostLoginWarnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "hostBlockAllWarn": [
+    [
+     "no",
+     "开启告警"
+    ],
+    [
+     "yes",
+     "停止告警"
+    ]
+   ],
+   "active": [
+    [
+     "1",
+     "启用"
+    ],
+    [
+     "2",
+     "停止"
+    ]
+   ]
+  },
+  "selects": {
+   "hostname": [
+    [
+     "",
+     "请选择"
+    ]
+   ]
+  }
+ },
+ "ipmiTaskInfo": {
+  "fields": [
+   {
+    "name": "taskName",
+    "type": "text",
+    "label": "*IPMI监控名称",
+    "placeholder": "如服务器风扇温度数据"
+   },
+   {
+    "name": "hostname",
+    "type": "select",
+    "label": "*监控主机（请选择执行IPMI指令的主机，选中的主机需要安装有ipmitool工具）",
+    "placeholder": ""
+   },
+   {
+    "name": "shell",
+    "type": "textarea",
+    "label": "*IPMI指令 (多条指令请换行输入)[指令不能包含敏感字符:rm ,mkfs, /dev/,:(){:|:&amp;};:,mv ,wget , install ,del ,delete ,format ,ren ,rd ,rd/s/q ,rmdir ]",
+    "placeholder": ""
+   },
+   {
+    "name": "taskRemark",
+    "type": "text",
+    "label": "备注",
+    "placeholder": ""
+   },
+   {
+    "name": "active",
+    "type": "radio",
+    "label": "*是否启用监控（启用后任务开始执行，停用后任务不再执行）",
+    "placeholder": ""
+   }
+  ],
+  "radios": {
+   "active": [
+    [
+     "1",
+     "启用监控"
+    ],
+    [
+     "2",
+     "停止监控"
+    ]
+   ]
+  },
+  "selects": {
+   "hostname": [
+    [
+     "",
+     "请选择"
+    ]
+   ]
+  }
+ },
+ "passwdInfo": {
+  "fields": [
+   {
+    "name": "hostname",
+    "type": "text",
+    "label": "*设备名称",
+    "placeholder": ""
+   },
+   {
+    "name": "hostMark",
+    "type": "text",
+    "label": "标识（比如可以填写设备的IP。如果IP和监控主机列表的IP相同，系统会自动进行关联）",
+    "placeholder": ""
+   },
+   {
+    "name": "hostAccount",
+    "type": "text",
+    "label": "账号",
+    "placeholder": ""
+   },
+   {
+    "name": "hostPasswd",
+    "type": "text",
+    "label": "密码",
+    "placeholder": "请输入登录密码"
+   },
+   {
+    "name": "hostRemark",
+    "type": "textarea",
+    "label": "备注",
+    "placeholder": ""
+   }
+  ],
+  "radios": {},
+  "selects": {}
+ },
+ "portInfo": {
+  "fields": [
+   {
+    "name": "hostname",
+    "type": "select",
+    "label": "*监控主机（添加端口后，agent需要3分钟来同步到信息，之后正常监控）",
+    "placeholder": ""
+   },
+   {
+    "name": "portType",
+    "type": "radio",
+    "label": "*监控端口类型",
+    "placeholder": ""
+   },
+   {
+    "name": "telnetIp",
+    "type": "text",
+    "label": "*Telnet IP（如：192.168.1.2）",
+    "placeholder": "如localhost"
+   },
+   {
+    "name": "port",
+    "type": "text",
+    "label": "*Telnet端口（如：9999）",
+    "placeholder": "请输入端口号，telnet测试端口是否连通"
+   },
+   {
+    "name": "portName",
+    "type": "text",
+    "label": "*名称",
+    "placeholder": "如LLM平台"
+   },
+   {
+    "name": "dataFromIndex",
+    "type": "hidden",
+    "label": "",
+    "placeholder": ""
+   },
+   {
+    "name": "warnLevel",
+    "type": "radio",
+    "label": "*告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "active",
+    "type": "radio",
+    "label": "*监控状态",
+    "placeholder": ""
+   }
+  ],
+  "radios": {
+   "portType": [
+    [
+     "TCP",
+     "TCP"
+    ],
+    [
+     "UDP",
+     "UDP"
+    ]
+   ],
+   "warnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "active": [
+    [
+     "1",
+     "启用监控"
+    ],
+    [
+     "2",
+     "停止监控"
+    ]
+   ]
+  },
+  "selects": {
+   "hostname": [
+    [
+     "",
+     "请选择"
+    ]
+   ]
+  }
+ },
+ "shellInfo": {
+  "fields": [
+   {
+    "name": "hostnames",
+    "type": "select",
+    "label": "*监控主机（请将需要执行指令的主机移到右侧，保存完成后5分钟内指令会陆续下发执行） 显示主机标签 当前为单击选择主机模式，点击可切换为双击",
+    "placeholder": ""
+   },
+   {
+    "name": "shellName",
+    "type": "text",
+    "label": "*指令名称",
+    "placeholder": "如：重启server程序"
+   },
+   {
+    "name": "shell",
+    "type": "textarea",
+    "label": "*下发指令 (多条指令请换行输入)[指令不能包含敏感字符:rm ,mkfs, /dev/,:(){:|:&amp;};:,mv ,wget , install ,del ,delete ,format ,ren ,rd ,rd/s/q ,rmdir ]",
+    "placeholder": ""
+   },
+   {
+    "name": "shellType",
+    "type": "radio",
+    "label": "*下发时间",
+    "placeholder": ""
+   },
+   {
+    "name": "shellTime",
+    "type": "text",
+    "label": "*选择执行时间（客户端将在此时间后的5分钟内执行完成）",
+    "placeholder": "时间"
+   },
+   {
+    "name": "continueDays",
+    "type": "text",
+    "label": "连续多少天执行指令（系统将会在每天相同的时间点执行，不能超过30天。若为空，则只会在上面选择的时间执行，不会连续每天执行）",
+    "placeholder": ""
+   }
+  ],
+  "radios": {
+   "shellType": [
+    [
+     "1",
+     "立即下发"
+    ],
+    [
+     "2",
+     "定时下发"
+    ]
+   ]
+  },
+  "selects": {
+   "hostnames": []
+  }
+ },
+ "shellNoteInfo": {
+  "fields": [
+   {
+    "name": "shellTitle",
+    "type": "text",
+    "label": "*标题",
+    "placeholder": ""
+   },
+   {
+    "name": "shellContent",
+    "type": "textarea",
+    "label": "正文（支持粘贴/拖拽上传图片）",
+    "placeholder": ""
+   }
+  ],
+  "radios": {},
+  "selects": {}
+ },
+ "snmpInfo": {
+  "fields": [
+   {
+    "name": "hostname",
+    "type": "text",
+    "label": "*设备IP",
+    "placeholder": "输入IP"
+   },
+   {
+    "name": "snmpPort",
+    "type": "text",
+    "label": "*SNMP端口",
+    "placeholder": "如161"
+   },
+   {
+    "name": "snmpVersion",
+    "type": "radio",
+    "label": "*SNMP版本",
+    "placeholder": ""
+   },
+   {
+    "name": "securityName",
+    "type": "text",
+    "label": "SNMP v3用户名",
+    "placeholder": ""
+   },
+   {
+    "name": "authPass",
+    "type": "text",
+    "label": "SNMP v3认证密码（认证协议默认为MD5，也可以指定其它协议，添加到密码后面即可，用冒号隔开，格式如密码:SHA，密码:SHA224，密码:SHA256，密码:SHA512）",
+    "placeholder": ""
+   },
+   {
+    "name": "privPass",
+    "type": "text",
+    "label": "SNMP v3加密密码（加密协议为DES，也可以指定其它协议，添加到密码后面即可，用冒号隔开，格式如密码:3DES，密码:AES128，密码:AES192，密码:AES256）",
+    "placeholder": ""
+   },
+   {
+    "name": "snmpCommunity",
+    "type": "text",
+    "label": "*SNMP团体名称（community）",
+    "placeholder": "如public"
+   },
+   {
+    "name": "sentOID",
+    "type": "textarea",
+    "label": "上行流量的OID（OID一般为1.3.6.1.2.1.2.2.1.16.X，其中X一般为接口序号，多个请换行填写。如果填写1.3.6.1.2.1.2.2.1.16，系统默认会自动获取所有接口流量）",
+    "placeholder": ""
+   },
+   {
+    "name": "recvOID",
+    "type": "textarea",
+    "label": "下行流量的OID（OID一般为1.3.6.1.2.1.2.2.1.10.X，其中X一般为接口序号，多个请换行填写。如果填写1.3.6.1.2.1.2.2.1.10，系统默认会自动获取所有接口流量）",
+    "placeholder": ""
+   },
+   {
+    "name": "sysDescOid",
+    "type": "text",
+    "label": "系统基本信息OID（一般为1.3.6.1.2.1.1.1.0，也可以填写设备名称的OID等）",
+    "placeholder": ""
+   },
+   {
+    "name": "diskPerOid",
+    "type": "text",
+    "label": "磁盘占用率OID（可以只填写磁盘使用率OID。也支持填写表达式计算磁盘使用率，如：100 - [1.3.6.1.4.1.2011.5.25.31.1.1.13.1.3]，表达式中OID要用方括号括起来）",
+    "placeholder": "1.3.6.1.4.1.2011.5.25.31.1.1.13.1.3"
+   },
+   {
+    "name": "cpuPerOID",
+    "type": "text",
+    "label": "CPU使用率OID（可以只填写CPU使用率OID。也支持填写表达式计算CPU使用率，如：100 - [1.3.6.1.4.1.9.2.1.56.0]，表达式中OID要用方括号括起来）",
+    "placeholder": "1.3.6.1.4.1.9.2.1.56.0"
+   },
+   {
+    "name": "memSizeOID",
+    "type": "text",
+    "label": "内存使用率OID（可以只填写内存使用率OID。也支持填写表达式计算内存使用率，如：[1.3.6.1.4.1.9.9.48.1.1.1.6]/[1.3.6.1.4.1.9.9.48.1.1.1.5]*100，表达式中OID要用方括号括起来）",
+    "placeholder": "1.3.6.1.4.1.9.9.48.1.1.1.6"
+   },
+   {
+    "name": "temperatureOid",
+    "type": "text",
+    "label": "设备运行温度OID",
+    "placeholder": ""
+   },
+   {
+    "name": "ifOperStatusOid",
+    "type": "text",
+    "label": "接口状态OID（一般为1.3.6.1.2.1.2.2.1.8）",
+    "placeholder": ""
+   },
+   {
+    "name": "voltageOid",
+    "type": "text",
+    "label": "设备运行时间OID（一般为1.3.6.1.6.3.10.2.1.3.0，返回时间单位为秒）",
+    "placeholder": ""
+   },
+   {
+    "name": "remark",
+    "type": "text",
+    "label": "备注",
+    "placeholder": "如交换机01"
+   },
+   {
+    "name": "warnLevel",
+    "type": "radio",
+    "label": "*告警级别",
+    "placeholder": ""
+   },
+   {
+    "name": "active",
+    "type": "radio",
+    "label": "*监控状态",
+    "placeholder": ""
+   }
+  ],
+  "radios": {
+   "snmpVersion": [
+    [
+     "0",
+     "version1"
+    ],
+    [
+     "1",
+     "version2c"
+    ],
+    [
+     "3",
+     "version3"
+    ]
+   ],
+   "warnLevel": [
+    [
+     "ERROR",
+     "重要告警"
+    ],
+    [
+     "WARN",
+     "一般告警"
+    ],
+    [
+     "INFO",
+     "信息告警"
+    ]
+   ],
+   "active": [
+    [
+     "1",
+     "启用监控"
+    ],
+    [
+     "2",
+     "停止监控"
+    ]
+   ]
+  },
+  "selects": {}
+ }
+}

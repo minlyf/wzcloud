@@ -1,0 +1,395 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title"><i class="{{ schema.icon }} nav-icon"></i>&nbsp;{{ schema.title }}
+            {% if schema.help %}<span data-trigger="hover" data-container="body" data-toggle="popover" data-placement="top" data-content="{{ schema.help }}" style="cursor:pointer;margin-left:10px"><i class="fa fa-comment-dots"></i></span>{% endif %}
+          </h3>
+          <div class="float-sm-right">
+            <form class="form-inline ml-3" method="get" action="{{ list_base }}">
+              {% if 'state' in toolbar %}
+              <button type="button" onclick="searchByOnline('')" class="btn btn-primary btn-sm" style="margin-right:5px;">全部</button>
+              <button type="button" onclick="searchByOnline('1')" class="btn btn-success btn-sm" style="margin-right:5px;">在线</button>
+              <button type="button" onclick="searchByOnline('2')" class="btn bg-danger btn-sm" style="margin-right:5px;">{% if res_key == 'dbTable' %}异常{% else %}已离线{% endif %}</button>
+              {% endif %}
+              {% if 'statePro' in toolbar %}
+              <button type="button" onclick="searchByOnline('')" class="btn btn-primary btn-sm" style="margin-right:5px;">全部</button>
+              <button type="button" onclick="searchByOnline('1')" class="btn btn-success btn-sm" style="margin-right:5px;">{% if res_key == 'customInfo' %}正常{% else %}在线{% endif %}</button>
+              <button type="button" onclick="searchByOnline('2')" class="btn bg-danger btn-sm" style="margin-right:5px;">{% if res_key == 'customInfo' %}异常{% else %}已离线{% endif %}</button>
+              {% endif %}
+              {% if 'reportType' in toolbar %}
+                {% for val, lbl in schema.type_buttons %}
+              <button type="button" onclick="searchByPara('{{ val }}')" class="btn {% if loop.first %}btn-primary{% else %}bg-primary{% endif %} btn-sm" style="margin-right:5px;">{{ lbl }}</button>
+                {% endfor %}
+              {% endif %}
+              {% if 'logType' in toolbar %}
+                {% for val, lbl in schema.type_buttons %}
+              <button type="button" onclick="searchByPara('{{ val }}')" class="btn {% if loop.first %}btn-primary{% else %}bg-primary{% endif %} btn-sm" style="margin-right:5px;">{{ lbl }}</button>
+                {% endfor %}
+              {% endif %}
+              {% if 'shellState' in toolbar %}
+                {% for val, lbl in schema.type_buttons %}
+              <button type="button" onclick="searchByPara('{{ val }}')" class="btn {% if loop.first %}btn-primary{% else %}bg-primary{% endif %} btn-sm" style="margin-right:5px;">{{ lbl }}</button>
+                {% endfor %}
+              {% endif %}
+              {% if 'importHost' in toolbar %}
+              <button type="button" onclick="importHost()" class="btn btn-primary btn-sm" style="margin-right:5px;">导入监控主机</button>&nbsp;
+              {% endif %}
+              {% if 'tuopuSt' in toolbar %}
+              <a href="/tuopu/tuopuListSt" class="btn btn-sm bg-teal" style="margin-right:5px;"><i class="fas fa-network-wired"></i> 拓扑图</a>
+              {% endif %}
+              {% if 'tuopuSnmp' in toolbar %}
+              <a href="/tuopu/tuopuListSnmp" class="btn btn-sm bg-teal" style="margin-right:5px;"><i class="fas fa-network-wired"></i> 拓扑图</a>
+              {% endif %}
+              {% if 'tuopuSnmpDeep' in toolbar %}
+              <a href="/tuopu/tuopuListSnmpDeep" class="btn btn-sm bg-teal" style="margin-right:5px;"><i class="fas fa-network-wired"></i> 拓扑图</a>
+              {% endif %}
+              {% if 'allDocker' in toolbar %}
+              <button type="button" onclick="hrefTopUrl('/dockerInfo/list?all=1')" class="btn btn-primary btn-sm" style="margin-right:5px;">全量DOCKER容器</button>
+              {% endif %}
+              {% if 'batchConfig' in toolbar %}
+              <button type="button" onclick="alert('请先选择需要修改的主机');" class="btn btn-primary btn-sm" style="margin-right:5px;">批量修改Agent配置参数</button>
+              {% endif %}
+              {% if 'serverConfig' in toolbar %}
+              <button type="button" onclick="alert('请在server配置文件中查看告警配置');" class="btn btn-primary btn-sm" style="margin-right:5px;">查看server配置</button>
+              <button type="button" onclick="showMenuToAdmin()" class="btn btn-warning btn-sm" style="margin-right:5px;color:#fff">设置管理员菜单</button>
+              {% endif %}
+              {% if 'monitor' in toolbar %}
+              <button type="button" onclick="startMonitor('{{ res_base }}/updateActive')" class="btn btn-primary btn-sm" style="margin-right:5px;">开始监控</button>
+              <button type="button" onclick="stopMonitor('{{ res_base }}/updateActive')" class="btn btn-default btn-sm" style="margin-right:5px;">停止监控</button>
+              {% endif %}
+              {% if 'monitorTask' in toolbar %}
+              <button type="button" onclick="startMonitor('{{ res_base }}/updateActive')" class="btn btn-primary btn-sm" style="margin-right:5px;">启用任务</button>
+              <button type="button" onclick="stopMonitor('{{ res_base }}/updateActive')" class="btn btn-default btn-sm" style="margin-right:5px;">停止任务</button>
+              {% endif %}
+              {% if 'enable' in toolbar %}
+              <button type="button" onclick="startMonitor('{{ res_base }}/updateActive')" class="btn btn-primary btn-sm" style="margin-right:5px;">启用配置</button>
+              <button type="button" onclick="stopMonitor('{{ res_base }}/updateActive')" class="btn btn-default btn-sm" style="margin-right:5px;">停用配置</button>
+              {% endif %}
+              {% if 'copy' in toolbar %}
+              <button type="button" onclick="copyChecks()" class="btn btn-primary btn-sm" style="margin-right:5px;">复制</button>
+              {% endif %}
+              {% if 'delChecks' in toolbar %}
+              <button type="button" onclick="delChecks('{{ res_base }}/del')" class="btn bg-danger btn-sm" style="margin-right:5px;">删除</button>
+              {% endif %}
+              {% if 'setGroup' in toolbar %}
+              <button type="button" onclick="showSetGroupId()" class="btn btn-primary btn-sm" style="margin-right:5px;">设置标签</button>
+              {% endif %}
+              {% if 'add' in toolbar %}
+              <button type="button" onclick="add()" class="btn btn-primary btn-sm" style="margin-right:5px;">添加</button>
+              {% endif %}
+              {% if 'addPro' in toolbar %}
+              <button type="button" onclick="add()" class="btn btn-primary btn-sm" style="margin-right:5px;">添加</button>
+              {% endif %}
+              {% if 'batch' in toolbar %}
+              <button type="button" onclick="addBatch()" class="btn btn-primary btn-sm" style="margin-right:5px;">批量添加</button>
+              {% endif %}
+              {% if 'batchPro' in toolbar %}
+              <button type="button" onclick="addBatch()" class="btn btn-primary btn-sm" style="margin-right:5px;">批量添加</button>
+              {% endif %}
+              {% if 'export' in toolbar %}
+              <button type="button" onclick="excelExport()" class="btn btn-primary btn-sm" style="margin-right:5px;">导出Excel</button>
+              {% endif %}
+              {% if 'refresh' in toolbar %}
+              <button type="button" onclick="location.reload()" class="btn btn-primary btn-sm" style="margin-right:5px;">自动刷新</button>
+              {% endif %}
+              {% if 'llmExport' in toolbar %}
+              <button type="button" onclick="zipDownLoad()" class="btn bg-primary btn-sm" style="margin-right:5px;">压缩下载</button>
+              <button type="button" onclick="excelExportHostList()" class="btn bg-primary btn-sm" style="margin-right:5px;"><i class="fa-solid fa-file-excel"></i> 所有主机基础信息导出</button>
+              <button type="button" onclick="excelExportHostMacList()" class="btn bg-primary btn-sm" style="margin-right:5px;"><i class="fa-solid fa-laptop"></i> 主机MAC信息导出</button>
+              <button type="button" onclick="excelExportDiskIoStateList()" class="btn bg-primary btn-sm" style="margin-right:5px;" data-trigger="hover" data-container="body" data-toggle="popover" data-placement="top" data-content="导出最近1小时数据"><i class="fa-solid fa-inbox"></i> 主机磁盘IO速率信息导出</button>
+              <button type="button" onclick="excelExportDiskPerList()" class="btn bg-primary btn-sm" style="margin-right:5px;"><i class="fa-solid fa-hard-drive"></i> 主机磁盘总使用率信息导出</button>
+              <button type="button" onclick="excelExportCpuTemperList()" class="btn bg-primary btn-sm" style="margin-right:5px;"><i class="fas fa-temperature-three-quarters"></i> 主机CPU温度信息导出</button>
+              <button type="button" onclick="excelExportNetworkList()" class="btn bg-primary btn-sm" style="margin-right:5px;"><i class="fas fa-ethernet"></i> 主机网卡信息导出</button>
+              {% endif %}
+              {% if schema.group_filter %}
+              <div class="input-group input-group-sm">
+                <select style="width:150px;margin-right:5px;" class="form-control" name="groupId" id="groupId" onchange="searchByGroupId()">
+                  <option value="">选择标签</option>
+                  {% for g in groups %}
+                  <option value="{{ g.id }}" {% if params.groupId == g.id %}selected{% endif %}>{{ g.groupName }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              {% endif %}
+              {% if 'scanName' in toolbar %}
+              <div class="input-group input-group-sm">
+                <select style="width:150px;margin-right:5px;" class="form-control" name="scanName" id="scanName" onchange="searchByScanName()">
+                  <option value="">选择网络名称</option>
+                  {% for n in scan_names %}
+                  <option value="{{ n }}" {% if params.scanName == n %}selected{% endif %}>{{ n }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              {% endif %}
+              {% if extra_filter %}
+              <div class="input-group input-group-sm">
+                <select style="width:180px;margin-right:5px;" class="form-control" name="{{ extra_filter[0] }}" id="{{ extra_filter[0] }}" onchange="searchByExtra()">
+                  <option value="">选择数据库</option>
+                  {% for d in extra_options %}
+                  <option value="{{ d.id }}" {% if params[extra_filter[0]] == d.id %}selected{% endif %}>{{ d.aliasName }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              {% endif %}
+              {% for sname, sph in schema.search %}
+              <div class="input-group input-group-sm">
+                <input class="form-control" id="{{ sname }}" name="{{ sname }}" autocomplete="off" value="{{ params.get(sname, '') }}" type="text" placeholder="{{ sph }}">
+                {% if loop.last %}
+                <button type="submit" class="btn btn-primary btn-sm" style="margin-right:5px;margin-left:5px;">查询</button>
+                <button type="button" onclick="resetQueryParams({{ schema.search | map(attribute=0) | map('tojson') | join(',') }})" class="btn bg-danger btn-sm" style="margin-right:5px;">重置</button>
+                {% endif %}
+              </div>
+              {% endfor %}
+            </form>
+          </div>
+        </div>
+        <div class="card-body table-responsive p-0">
+          <table class="table table-bordered table-hover text-nowrap">
+            <thead>
+              <tr>
+                {% if not schema.no_checkall and toolbar %}
+                <th style="width:20px"><input type="checkbox" value="" name="checkall" id="checkall"></th>
+                {% endif %}
+                <th style="width:60px">序号</th>
+                {% for col in schema.columns %}
+                <th{% if col|length > 3 %} data-trigger="hover" data-container="body" data-toggle="popover" data-placement="top" data-content="点击排序" style="cursor:pointer" onclick="searchByOrder('{{ col[3] }}','{% if order_by == col[3] and order_type == 'ASC' %}DESC{% else %}ASC{% endif %}')"{% endif %}>{{ col[0] }}{% if col|length > 3 %}<small class="text-muted mr-1 float-right"><i class="fa-solid fa-up-down" style="vertical-align:bottom;"></i></small>{% endif %}</th>
+                {% endfor %}
+                {% if schema.ops %}<th>操作</th>{% endif %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in result.rows %}
+              <tr>
+                {% if not schema.no_checkall and toolbar %}
+                <td><input type="checkbox" name="todo2" value="{{ row.id }}"></td>
+                {% endif %}
+                <td>{{ row._seq }}</td>
+                {% for col in schema.columns %}
+                <td>{{ render_cell(col, row, res_key) | safe }}</td>
+                {% endfor %}
+                {% if schema.ops %}<td>{{ row_ops(schema, row, res_key) | safe }}</td>{% endif %}
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer clearfix">
+          {% if schema.simple_footer %}
+          <div class="float-left">共<span>{{ result.total }}</span>条</div>
+          {% else %}
+          <div class="float-left">共<span>{{ result.pages }}</span>页&nbsp;<span>{{ result.total }}</span>条</div>
+          <div class="dataTables_paginate paging_simple_numbers">
+            <ul class="pagination float-right">
+              <li class="paginate_button page-item"><a class="page-link" href="{{ page_url(1) }}">«</a></li>
+              {% for p in page_range %}
+              <li class="paginate_button page-item {% if p == result.page %}active{% endif %}"><a class="page-link" href="{{ page_url(p) }}">{{ p }}</a></li>
+              {% endfor %}
+              <li class="paginate_button page-item"><a class="page-link" href="{{ page_url(result.pages) }}">»</a></li>
+            </ul>
+          </div>
+          {% endif %}
+          {% if schema.back_button %}
+          <div class="float-right"><button type="button" onclick="goback()" class="btn bg-danger btn-sm"><i class="fas fa-backward"></i> 返 回</button></div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if 'setGroup' in toolbar %}
+<div class="modal fade" id="modal-default3">
+  <div class="modal-dialog">
+    <form method="post" id="form4" action="{{ res_base }}/updateGroupId">
+      <div class="modal-content" style="font-size:0.90rem">
+        <div class="modal-header">
+          <h4 class="modal-title">设置标签</h4>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="id3" name="ids"/>
+          <select class="form-control" name="groupId" id="groupId3">
+            <option value="">选择标签</option>
+            {% for g in groups %}
+            <option value="{{ g.id }}">{{ g.groupName }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <button type="button" class="btn btn-default" data-dismiss="modal">关 闭</button>
+          <button type="button" onclick="ajaxSaveGroupId()" class="btn btn-primary">保 存</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+{% if 'serverConfig' in toolbar %}
+<div class="modal fade" id="modal-menu-admin">
+  <div class="modal-dialog">
+    <div class="modal-content" style="font-size:0.90rem">
+      <div class="modal-header">
+        <h4 class="modal-title">设置管理员可见菜单（专业版功能）</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      </div>
+      <div class="modal-body" style="max-height:400px;overflow:auto">
+        <ul id="treeMenu" class="ztree">
+          {% for grp in menu %}
+          <li>{% if grp['group'] %}<label><input type="checkbox" value="g{{ loop.index }}" checked> {{ grp['group'] }}</label>{% endif %}
+            <ul>
+              {% for c in grp['items'] %}
+              <li><label><input type="checkbox" value="{{ c.url }}" checked> {{ c.name }}</label></li>
+              {% endfor %}
+            </ul>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-default" data-dismiss="modal">关 闭</button>
+        <button type="button" onclick="ajaxSaveAdminMenus()" class="btn btn-primary">保 存</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+{% if 'remark' in schema.ops %}
+<div class="modal fade" id="modal-default">
+  <div class="modal-dialog">
+    <form method="post" id="form2" action="{{ res_base }}/save">
+      <div class="modal-content" style="font-size:0.90rem">
+        <div class="modal-header">
+          <h4 class="modal-title">编辑主机备注</h4>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <p>
+            <input type="hidden" id="id" name="id"/>
+            <input type="text" autocomplete="off" class="form-control" name="remark" id="remark" placeholder="输入完成请点击保存">
+          </p>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <button type="button" class="btn btn-default" data-dismiss="modal">关 闭</button>
+          <button type="submit" class="btn btn-primary">保存</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+var RES_BASE = "{{ res_base }}";
+var LIST_BASE = "{{ list_base }}";
+var STATE_PARAM = "{{ schema.state_param or 'state' }}";
+var TYPE_PARAM = "{{ schema.type_param or '' }}";
+function searchByOnline(state){
+  var u = new URL(window.location.href);
+  u.searchParams.set(STATE_PARAM, state); u.searchParams.delete('page');
+  window.location.href = u.pathname + (u.searchParams.toString() ? '?' + u.searchParams.toString() : '');
+}
+function searchByPara(val){
+  var u = new URL(window.location.href);
+  if (TYPE_PARAM) u.searchParams.set(TYPE_PARAM, val);
+  u.searchParams.delete('page');
+  window.location.href = u.pathname + (u.searchParams.toString() ? '?' + u.searchParams.toString() : '');
+}
+function searchByOrder(orderBy, orderType){
+  var u = new URL(window.location.href);
+  u.searchParams.set('orderBy', orderBy); u.searchParams.set('orderType', orderType);
+  window.location.href = u.pathname + '?' + u.searchParams.toString();
+}
+function searchByGroupId(){
+  var u = new URL(window.location.href);
+  u.searchParams.set('groupId', $("#groupId").val()); u.searchParams.delete('page');
+  window.location.href = u.pathname + (u.searchParams.toString() ? '?' + u.searchParams.toString() : '');
+}
+function searchByScanName(){
+  var u = new URL(window.location.href);
+  u.searchParams.set('scanName', $("#scanName").val());
+  window.location.href = u.pathname + (u.searchParams.toString() ? '?' + u.searchParams.toString() : '');
+}
+function searchByExtra(){
+  var u = new URL(window.location.href);
+  u.searchParams.set('{{ extra_filter[0] if extra_filter else "" }}', $("#{{ extra_filter[0] if extra_filter else '' }}").val());
+  window.location.href = u.pathname + (u.searchParams.toString() ? '?' + u.searchParams.toString() : '');
+}
+function add(){ location.href = RES_BASE + "/edit"; }
+function addBatch(){ location.href = RES_BASE + "/editBatch"; }
+function edit(id){ location.href = RES_BASE + "/edit?id=" + id; }
+function view(id){ location.href = RES_BASE + "/view?id=" + id; }
+function del(id){
+  if(confirm('您确定要删除此记录吗？')){ location.href = RES_BASE + "/del?id=" + id; }
+}
+function copyRecord(id){ location.href = RES_BASE + "/edit?copyId=" + id; }
+function copyChecks(){
+  var chk = [];
+  $("input[name='todo2']:checkbox:checked").each(function(){ chk.push($(this).val()); });
+  if(chk.length == 0){ alert("请先选择需要复制的数据"); return; }
+  location.href = RES_BASE + "/edit?copyId=" + chk[0];
+}
+function viewTables(dbInfoId){ location.href = "/dbTable/list?dbInfoId=" + dbInfoId; }
+function importHost(){
+  if(confirm('确定将监控主机列表导入PING监测吗？')){
+    $.ajax({url:"/dceInfo/importHost", type:"POST", success:function(){ location.reload(); }});
+  }
+}
+function excelExport(){ location.href = RES_BASE + "/excelExport"; }
+function excelExportHostList(){ window.open("/systemInfo/hostListExcel"); }
+function excelExportHostMacList(){ window.open("/largeModel/hostMacListExcel"); }
+function excelExportNetworkList(){ window.open("/largeModel/hostNetworkNameListExcel"); }
+function excelExportCpuTemperList(){ window.open("/largeModel/hostCpuTemperListExcel"); }
+function excelExportDiskPerList(){ window.open("/largeModel/hostDiskPerListExcel"); }
+function excelExportDiskIoStateList(){ window.open("/largeModel/hostDiskIoStateListExcel"); }
+function zipDownLoad(){
+  var chk = [];
+  $("input[name='todo2']:checkbox:checked").each(function(){ chk.push($(this).val()); });
+  if(chk.length == 0){ alert("请先选择需要下载的记录"); return; }
+  window.open("/largeModel/zipDownload?id=" + chk.join(","));
+}
+function showMenuToAdmin(){ $("#modal-menu-admin").modal("toggle"); }
+function ajaxSaveAdminMenus(){
+  var ids = [];
+  $("#treeMenu input:checked").each(function(){ ids.push($(this).val()); });
+  $.ajax({url:"/hostWarnDiy/saveAdminMenus", type:"POST", data:{menuIds: "," + ids.join(",")},
+    success:function(msg){
+      $("#modal-menu-admin").modal("toggle");
+      if(msg == 'error'){ toastr.info("此功能需要升级到专业版才可使用，请联系我们升级"); }
+      else { toastr.success("设置成功，请重新登录。若需要重置，请重启server即可"); }
+    }});
+}
+function testHeath(id, name){
+  toastr.info("正在测试【" + name + "】......");
+  $.ajax({
+    url: RES_BASE + "/testHeath?id=" + id, type: "GET",
+    success: function(data){
+      if("success" == data){ toastr.success("连接成功，请刷新页面查看数据"); }
+      else if("noPro" == data){ toastr.info("你好，使用此功能需要升级到专业版"); }
+      else { toastr.error(data); }
+    }
+  });
+}
+function showSetGroupId(){
+  var chk_value = [];
+  $("input[name='todo2']:checkbox").each(function(){ if($(this).is(':checked')){ chk_value.push($(this).val()); } });
+  if(chk_value.length == 0){ alert("请先选择需要设置标签的数据"); return; }
+  $("#id3").val(chk_value.join(","));
+  $("#modal-default3").modal("toggle");
+}
+function ajaxSaveGroupId(){
+  $("#form4").ajaxSubmit(function(message){ window.location.href = window.location.href; });
+}
+function showRemark(id, remark){
+  $("#id").val(id); $("#remark").val(remark);
+  $("#modal-default").modal("toggle");
+}
+</script>
+{% endblock %}

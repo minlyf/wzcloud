@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card-body">
+        <form role="form" id="form1" method="post" action="/AIPage/analyze">
+          <div class="form-group">
+            <textarea class="form-control" name="questionContent" id="questionContent" rows="5" placeholder="请输入运维相关问题，例如：分析最近的主机告警情况">{{ question or '' }}</textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm"><i class="fa-brands fa-openai"></i> 分析</button>
+        </form>
+        {% if answer %}
+        <div class="form-group" style="margin-top:15px">
+          <label>AI分析结果</label>
+          <pre id="answerBox" style="background:#f8f9fa;padding:12px;border-radius:4px;white-space:pre-wrap">{{ answer }}</pre>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

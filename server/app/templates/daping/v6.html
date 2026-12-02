@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ application.wgName }}</title>
+  <base href="/"/>
+  <meta charset="utf-8">
+  <link rel="shortcut icon" type="image/x-icon" href="{{ application.icoUrl }}"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <!-- Tell the browser to be responsive to screen width -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="/static/dapingThree/css/comon2.css">
+  <style>
+    .device{
+      justify-content: start !important;
+      margin-left: 0.4rem;
+    }
+  </style>
+</head>
+<body style="overflow: hidden;">
+<div class="loading">
+  <div class="loadbox"> <img src="/static/dapingThree/images/loading.gif"> 页面加载中... </div>
+</div>
+<div class="head">
+  <h1>{{ application.wgName }}</h1>
+</div>
+<div class="mainbox">
+  <ul class="clearfix">
+
+    <li>
+      <div class="boxall"  style="height:95%">
+        <div class="tit02" id="showTime">11:39:27</div>
+        <div class="boxnav nav03">
+          <div class="listhead listhead1">
+            <span style="width:100%">&nbsp;系统日志摘要</span>
+          </div>
+          <div class="listnav listnav1 scrollDiv">
+            <ul>
+              {% for item in logInfoList %}
+                <li>
+                  {% set __sw = item.state %}
+                    {% if __sw == '1' %}
+                      <span style="width:100%;color:#ff0006">{{ fmt_time(item.createTime)~' '~item.hostname }}</span>
+                    
+                    {% elif __sw == '3' %}
+                      <span style="width:100%;color:#00ea37">{{ fmt_time(item.createTime)~' '~item.hostname }}</span>
+                    
+                    {% elif __sw == '4' %}
+                      <span style="width:100%;color:#ff0006">{{ fmt_time(item.createTime)~' '~item.hostname }}</span>
+                    
+                    {% else %}
+                      <span style="width:100%">{{ fmt_time(item.createTime)~' '~item.hostname }}</span>
+                    
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+
+
+        </div>
+        <div class="boxfoot"></div>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<script type="text/javascript" src="/static/daping/js/jquery.js"></script>
+<script type="text/javascript" src="/static/dapingThree/js/jquery.liMarquee.js"></script>
+<script type="text/javascript" src="/static/dapingThree/js/jquery.countup.min.js"></script>
+<script type="text/javascript" src="/static/dapingThree/js/jquery.waypoints.min.js"></script>
+<!-- Toastr -->
+<link rel="stylesheet" href="/static/AdminLTE/plugins/toastr/toastr.min.css">
+<!-- Toastr -->
+<script src="/static/AdminLTE/plugins/toastr/toastr.min.js"></script>
+<script>
+  $(window).on('load',function(){
+    $(".loading").fadeOut()
+  })
+
+  var t = null;
+  t = setTimeout(time,1000);//開始运行
+  function time()
+  {
+    clearTimeout(t);//清除定时器
+    dt = new Date();
+    var h=dt.getHours();//获取时
+    var m=dt.getMinutes();//获取分
+    var mStr = m;
+    if(m<10){
+      mStr = "0"+m;
+    }
+    var s=dt.getSeconds();//获取秒
+    var sStr = s;
+    if(s<10){
+      sStr = "0"+s;
+    }
+    document.getElementById("showTime").innerHTML = h+":"+mStr+":"+sStr;
+    t = setTimeout(time,1000); //设定定时器，循环运行
+  }
+
+  $(document).ready(function(){
+    var whei=$(window).width()
+    $("html").css({fontSize:whei/20})
+    $(window).resize(function(){
+      var whei=$(window).width()
+      $("html").css({fontSize:whei/20})
+    });
+  });
+
+
+  $('.counter').countUp();
+
+  $(function(){
+    $('.scrollDiv').liMarquee({
+      direction: 'up',//向上滚动
+      runshort: false,//内容不足时不滚动
+      scrollamount: 10//速度
+    });
+  });
+
+  const dapingRefreshTimes = {{ (dapingRefreshTimes) | tojson }};
+  function reload() {
+    window.location.reload();
+  }
+  setTimeout(reload,dapingRefreshTimes);
+
+  const tipInfoMsg = {{ (tipInfoMsg) | tojson }};
+  if(tipInfoMsg!=''  && tipInfoMsg!=null){
+    //toastr提示框延时10s后消失
+    toastr.options.timeOut = 10000;
+    toastr.success("<span style='font-size:16px;color:#fff'>"+tipInfoMsg+"</span>");
+  }
+</script>
+
+</body>
+</html>

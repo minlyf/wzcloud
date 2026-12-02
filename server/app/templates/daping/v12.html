@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ application.wgName }}</title>
+  <base href="/"/>
+  <meta charset="utf-8">
+  <link rel="shortcut icon" type="image/x-icon" href="{{ application.icoUrl }}"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <!-- Tell the browser to be responsive to screen width -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Font Awesome -->
+  <style>
+    :root{
+      --bg:#0a1220; --panel:#111c30; --line:#1f2f4a; --text:#e4ebf7; --muted:#7f8fae;
+      --ok:#3ddc84; --bad:#ff5a52;
+      --sz:clamp(28px,2.2vw,64px);   /* 图标大小：随屏幕宽度缩放，大屏自动变大 */
+      box-sizing:border-box;
+      padding-top:env(safe-area-inset-top,0px);
+      padding-bottom:env(safe-area-inset-bottom,0px);
+    }
+    html{scroll-padding-top:env(safe-area-inset-top,0px)}
+    *,*::before,*::after{box-sizing:inherit}
+    body{margin:0;background-color:var(--bg);color:var(--text);
+      font:clamp(14px,.95vw,26px)/1.5 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+    .wrap{max-width:none;margin:0 auto;padding:0 2vw 40px}
+
+    /* 顶部：标题 + 统计，随页面一起滚动 */
+    .top{background-color:var(--bg);
+      padding:16px 0 12px;border-bottom:1px solid var(--line)}
+    .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px}
+    h1{margin:0;font-size:1.45em;font-weight:600;letter-spacing:.02em}
+    .sub{color:var(--muted)}
+    .clock{margin-left:auto;font-size:1.3em;font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap}
+    .stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin:10px 0 10px}
+    .stat b{font-size:1.6em;font-weight:600;font-variant-numeric:tabular-nums;margin-right:6px}
+    .stat.ok b{color:var(--ok)} .stat.bad b{color:var(--bad)}
+    .stat span{color:var(--muted)}
+    .bar{height:.4em;border-radius:.2em;background:var(--bad);overflow:hidden}
+    .bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+
+    /* 控制区 */
+    .ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:12px}
+    .grp{display:flex;align-items:center;gap:6px}
+    .grp label{color:var(--muted);margin-right:2px}
+    button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);
+      border-radius:6px;padding:.25em .8em;cursor:pointer}
+    button:hover{border-color:#37507a}
+    button[aria-pressed="true"]{background:#1b2d4d;border-color:#4a6aa0}
+    button:focus-visible{outline:2px solid #6c97ff;outline-offset:2px}
+
+    /* 图标网格 */
+    .grid{display:grid;gap:calc(var(--sz)*.22);margin-top:1.2em;
+      grid-template-columns:repeat(auto-fill,minmax(calc(var(--sz)*1.4),1fr))}
+    .s{aspect-ratio:1;display:grid;place-items:center;border-radius:calc(var(--sz)*.25);cursor:default;
+      border:1px solid color-mix(in srgb,currentColor 28%,transparent);
+      background:color-mix(in srgb,currentColor 9%,transparent);transition:background .15s}
+    .s:hover{background:color-mix(in srgb,currentColor 22%,transparent)}
+    .s svg{width:var(--sz);height:var(--sz);display:block}
+    .s.ok{color:var(--ok)}
+    .s{position:relative}
+    .s.bad{color:var(--bad);box-shadow:0 0 10px rgba(255,90,82,.28)}
+    /* 异常服务器轻微呼吸闪烁（始终开启，与服务器数量无关） */
+    .s.bad::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+      box-shadow:0 0 18px rgba(255,90,82,.75);opacity:0;animation:pulse 1.8s ease-in-out infinite}
+    @keyframes pulse{50%{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.s.bad::after{animation:none}}
+    .empty{color:var(--muted);padding:60px 0;text-align:center}
+
+    /* 悬浮提示 */
+    #tip{position:fixed;z-index:50;pointer-events:none;display:none;background:#16243d;
+      border:1px solid #37507a;border-radius:8px;padding:.6em .85em;font-size:.93em;white-space:nowrap}
+    #tip .st{font-weight:600} #tip .ok{color:var(--ok)} #tip .bad{color:var(--bad)}
+    #tip small{display:block;color:var(--muted)}
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="srv" viewBox="0 0 32 32">
+    <rect x="4" y="4" width="24" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <rect x="4" y="18" width="24" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="9" cy="9" r="1.5" fill="currentColor"/><circle cx="9" cy="23" r="1.5" fill="currentColor"/>
+    <path d="M14 9h10M14 23h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <div class="top">
+    <div class="head"><h1>{{ application.wgName }}</h1><span class="sub" id="sub">{{ '共'~hostTotalSize~'台' }}</span><time class="clock" id="clock"></time></div>
+    <div class="stats">
+      <div class="stat"><b id="nTotal">{{ hostTotalSize }}</b><span>服务器总数</span></div>
+      <div class="stat ok"><b id="nOk">{{ hostOnlineSize }}</b><span>在线</span></div>
+      <div class="stat bad"><b id="nBad">{{ hostDownSize }}</b><span>离线</span></div>
+      <div class="stat"><b id="nRate" >{{ hostOnLinePer }}</b><span>在线率</span></div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="ctl">
+      <div class="grp" id="flt"><label>显示</label><button data-state="">全部</button><button data-state="1">在线</button><button data-state="2">离线</button></div>
+    </div>
+  </div>
+  <div class="grid" id="grid">
+    <!-- 服务器列表：每台服务器一行。
+         class="s ok"  = 正常（绿色）；class="s bad" = 异常（红色，带呼吸闪烁）
+         data-name = 悬浮提示里显示的名称，data-ip = 悬浮提示里显示的 IP -->
+    {% for item in systemInfoList %}
+      {% if item.state  == '1' %}
+        <div class="s ok" data-name="{{ item.remark }}" data-ip="{{ item.hostname }}"><svg><use href="#srv"/></svg></div>
+      {% endif %}
+      {% if item.state  == '2' %}
+        <div class="s bad" data-name="{{ item.remark }}" data-ip="{{ item.hostname }}"><svg><use href="#srv"/></svg></div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+<div id="tip"></div>
+
+<script type="text/javascript" src="/static/daping/js/jquery.js"></script>
+<!-- Toastr -->
+<link rel="stylesheet" href="/static/AdminLTE/plugins/toastr/toastr.min.css">
+<!-- Toastr -->
+<script src="/static/AdminLTE/plugins/toastr/toastr.min.js"></script>
+
+<script>
+  $(function(){
+    var $grid = $('#grid'), $tip = $('#tip');
+
+    $('#bar').css('width', {{ (hostOnLinePer) | tojson }} + '%');
+
+    // 三个过滤按钮：点击后跳转到对应地址，由后端按 state 参数返回对应的服务器列表
+    //   全部 -> /dapingTwelve/index
+    //   正常 -> /dapingTwelve/index?state=1
+    //   异常 -> /dapingTwelve/index?state=2
+    // 用 @{...} 生成地址，项目配置了 context-path 时也能自动带上
+    var indexUrl = '/dapingTwelve/index';
+    $('#flt').on('click', 'button', function(){
+      var state = $(this).attr('data-state');
+      window.location.href = indexUrl + (state ? '?state=' + state : '');
+    });
+
+    // 页面跳转后会重新加载，所以根据当前地址里的 state 参数，把对应的按钮显示为选中状态
+    var curState = new URLSearchParams(window.location.search).get('state') || '';
+    $('#flt button').each(function(){
+      $(this).attr('aria-pressed', $(this).attr('data-state') === curState ? 'true' : 'false');
+    });
+
+    // 悬浮提示：事件委托到 #grid 上，1000 台也只绑定一次；内容读取图标自己的 data-name / data-ip。
+    // 用 .text() 写入，而不是拼接 HTML 字符串，名称或 IP 里即使带特殊字符也不会被当成标签执行
+    $grid.on('mouseenter mousemove click', '.s', function(e){
+      var $s = $(this), ok = $s.hasClass('ok');
+      $tip.empty()
+              .append($('<span class="st"></span>').addClass(ok ? 'ok' : 'bad').text(ok ? '● 在线' : '● 离线'))
+              .append(document.createTextNode(' ' + $s.attr('data-name')))
+              .append($('<small></small>').text($s.attr('data-ip')))
+              .show();
+      // 跟随鼠标；靠近屏幕右/下边缘时翻到鼠标另一侧，避免被截断
+      var x = e.clientX + 14, y = e.clientY + 14, w = $tip.outerWidth(), h = $tip.outerHeight();
+      if (x + w > $(window).width() - 8)  x = e.clientX - w - 14;
+      if (y + h > $(window).height() - 8) y = e.clientY - h - 14;
+      $tip.css({left: x, top: y});
+    })
+            .on('mouseleave', '.s', function(){ $tip.hide(); });
+
+    // 右上角时钟：年月日时分秒，每秒走一次（对齐整秒，不会越走越偏）
+    function pad(n){ return String(n).padStart(2, '0'); }
+    function tickClock(){
+      var d = new Date();
+      $('#clock').text(d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' '
+              + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()));
+      setTimeout(tickClock, 1000 - Date.now() % 1000);
+    }
+
+    tickClock();
+  });
+
+  const dapingRefreshTimes = {{ (dapingRefreshTimes) | tojson }};
+  function reload() {
+    window.location.reload();
+  }
+  setTimeout(reload, dapingRefreshTimes);
+
+  const tipInfoMsg = {{ (tipInfoMsg) | tojson }};
+  if(tipInfoMsg!=''  && tipInfoMsg!=null){
+    //toastr提示框延时10s后消失
+    toastr.options.timeOut = 10000;
+    toastr.success("<span style='font-size:16px;color:#fff'>"+tipInfoMsg+"</span>");
+  }
+</script>
+</body>
+</html>

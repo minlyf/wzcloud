@@ -1,0 +1,382 @@
+[
+ {
+  "group": null,
+  "icon": null,
+  "items": [
+   {
+    "name": "监控概要",
+    "icon": "nav-icon fas fa-house",
+    "url": "/dash/main"
+   }
+  ]
+ },
+ {
+  "group": "资源管理",
+  "icon": "nav-icon fas fa-tachometer-alt",
+  "items": [
+   {
+    "name": "主机管理",
+    "icon": "fas fa-desktop nav-icon",
+    "url": "/systemInfo/systemInfoList"
+   },
+   {
+    "name": "主机异常进程",
+    "icon": "fa fa-umbrella nav-icon",
+    "url": "/appExceptionInfo/list"
+   },
+   {
+    "name": "软件资产",
+    "icon": "fa-solid fa-cube nav-icon",
+    "url": "/softInfo/list"
+   },
+   {
+    "name": "进程监测",
+    "icon": "fas fa-tasks nav-icon",
+    "url": "/appInfo/list"
+   },
+   {
+    "name": "端口监测",
+    "icon": "fas fa-leaf nav-icon",
+    "url": "/portInfo/list"
+   },
+   {
+    "name": "日志监控",
+    "icon": "fa-solid fa-file-circle-check nav-icon",
+    "url": "/fileWarnInfo/list"
+   },
+   {
+    "name": "文件防篡改",
+    "icon": "fas fa-shield-alt nav-icon",
+    "url": "/fileSafe/list"
+   },
+   {
+    "name": "DOCKER监测",
+    "icon": "fab fa-docker nav-icon",
+    "url": "/dockerInfo/list"
+   },
+   {
+    "name": "自定义监控项",
+    "icon": "fa-brands fa-pix nav-icon",
+    "url": "/customInfo/list"
+   }
+  ]
+ },
+ {
+  "group": "数据监控",
+  "icon": "nav-icon fas fa-table",
+  "items": [
+   {
+    "name": "数据库管理",
+    "icon": "fas fa-database nav-icon",
+    "url": "/dbInfo/list"
+   },
+   {
+    "name": "数据表监测",
+    "icon": "fas fa-table nav-icon",
+    "url": "/dbTable/list"
+   }
+  ]
+ },
+ {
+  "group": null,
+  "icon": null,
+  "items": [
+   {
+    "name": "服务接口监测",
+    "icon": "nav-icon  fas fa-link",
+    "url": "/heathMonitor/list"
+   }
+  ]
+ },
+ {
+  "group": null,
+  "icon": null,
+  "items": [
+   {
+    "name": "展示看板",
+    "icon": "nav-icon  fas fa-chart-area",
+    "url": "/daping/list"
+   }
+  ]
+ },
+ {
+  "group": "网络设备监测",
+  "icon": "nav-icon fa fa-globe",
+  "items": [
+   {
+    "name": "PING监测",
+    "icon": "nav-icon fas fa-route",
+    "url": "/dceInfo/list"
+   },
+   {
+    "name": "SNMP监测",
+    "icon": "fas fa-ethernet nav-icon",
+    "url": "/snmpInfo/list"
+   },
+   {
+    "name": "SNMP深度监控",
+    "icon": "fa-solid fa-seedling nav-icon",
+    "url": "/snmpDeepInfo/list"
+   }
+  ]
+ },
+ {
+  "group": null,
+  "icon": null,
+  "items": [
+   {
+    "name": "FTP/SFTP监测",
+    "icon": "nav-icon  fas fa-cloud-upload-alt",
+    "url": "/ftpInfo/list"
+   }
+  ]
+ },
+ {
+  "group": "中间件监测",
+  "icon": "nav-icon fa-solid fa-layer-group",
+  "items": [
+   {
+    "name": "Redis",
+    "icon": "fa-brands fa-delicious nav-icon",
+    "url": "/redisMonitor/list"
+   },
+   {
+    "name": "Tomcat",
+    "icon": "fa-solid fa-cat nav-icon",
+    "url": "/tomcatMonitor/list"
+   },
+   {
+    "name": "动环监测",
+    "icon": "fa-solid fa-temperature-arrow-down nav-icon",
+    "url": "/powerEnvMonitor/list"
+   },
+   {
+    "name": "Nginx日志检测",
+    "icon": "fa-solid fa-pizza-slice nav-icon",
+    "url": "/nginxMonitor/toAddView"
+   },
+   {
+    "name": "Kafka",
+    "icon": "fa-solid fa-plate-wheat nav-icon",
+    "url": "/kafkaMonitor/list"
+   },
+   {
+    "name": "RabbitMQ",
+    "icon": "fa-solid fa-carrot nav-icon",
+    "url": "/kafkaMonitor/rabbitmqList"
+   },
+   {
+    "name": "ActiveMQ",
+    "icon": "far fa-circle nav-icon",
+    "url": "/kafkaMonitor/activemqList"
+   },
+   {
+    "name": "K8S-Node",
+    "icon": "fa-brands fa-kubernetes nav-icon",
+    "url": "/k8sMonitor/list?dataType=node"
+   },
+   {
+    "name": "K8S-Deployment",
+    "icon": "fa-brands fa-kubernetes nav-icon",
+    "url": "/k8sMonitor/list?dataType=deployment"
+   },
+   {
+    "name": "K8S-Namespace",
+    "icon": "fa-brands fa-kubernetes nav-icon",
+    "url": "/k8sMonitor/list?dataType=namespace"
+   },
+   {
+    "name": "K8S-Pod",
+    "icon": "fa-brands fa-kubernetes nav-icon",
+    "url": "/k8sMonitor/list?dataType=pod"
+   },
+   {
+    "name": "K8S-Service",
+    "icon": "fa-brands fa-kubernetes nav-icon",
+    "url": "/k8sMonitor/list?dataType=service"
+   },
+   {
+    "name": "K8S-Container",
+    "icon": "fa-brands fa-kubernetes nav-icon",
+    "url": "/k8sMonitor/list?dataType=container"
+   },
+   {
+    "name": "Server-Backup",
+    "icon": "fas fa-fan nav-icon",
+    "url": "/serverBackupMonitor/list"
+   },
+   {
+    "name": "RocketMQ",
+    "icon": "far fa-circle nav-icon",
+    "url": "/kafkaMonitor/rocketMQList"
+   }
+  ]
+ },
+ {
+  "group": "拓扑图",
+  "icon": "nav-icon fas fa-network-wired",
+  "items": [
+   {
+    "name": "主机拓扑图",
+    "icon": "nav-icon far fa-circle text-info",
+    "url": "/tuopu/tuopuListHost"
+   },
+   {
+    "name": "PING拓扑图",
+    "icon": "far fa-circle nav-icon",
+    "url": "/tuopu/tuopuListSt"
+   },
+   {
+    "name": "SNMP拓扑图",
+    "icon": "far fa-circle nav-icon",
+    "url": "/tuopu/tuopuListSnmp"
+   },
+   {
+    "name": "SNMP深度拓扑",
+    "icon": "fas fa-seedling nav-icon",
+    "url": "/tuopu/tuopuListSnmpDeep"
+   }
+  ]
+ },
+ {
+  "group": null,
+  "icon": null,
+  "items": [
+   {
+    "name": "巡检报告",
+    "icon": "nav-icon  far fa-calendar-alt",
+    "url": "/report/list"
+   }
+  ]
+ },
+ {
+  "group": null,
+  "icon": null,
+  "items": [
+   {
+    "name": "计划任务",
+    "icon": "nav-icon  fa-solid fa-clock",
+    "url": "/taskJobInfo/list"
+   }
+  ]
+ },
+ {
+  "group": "系统管理",
+  "icon": "nav-icon fas fa-laptop-code",
+  "items": [
+   {
+    "name": "系统日志",
+    "icon": "nav-icon  fas fa-copy",
+    "url": "/log/list"
+   },
+   {
+    "name": "指令下发",
+    "icon": "nav-icon fas fa-terminal",
+    "url": "/shellInfo/list"
+   },
+   {
+    "name": "标签管理",
+    "icon": "nav-icon fas fa-tags",
+    "url": "/hostGroup/list"
+   }
+  ]
+ },
+ {
+  "group": "告警设置",
+  "icon": "nav-icon fas fa-bell",
+  "items": [
+   {
+    "name": "邮件告警",
+    "icon": "nav-icon far fa-envelope",
+    "url": "/mailset/list"
+   },
+   {
+    "name": "脚本告警",
+    "icon": "nav-icon fas fa-keyboard",
+    "url": "/warnScript/list"
+   },
+   {
+    "name": "自定义告警",
+    "icon": "nav-icon far fa-map",
+    "url": "/hostWarnDiy/list"
+   }
+  ]
+ },
+ {
+  "group": null,
+  "icon": null,
+  "items": [
+   {
+    "name": "资产管理",
+    "icon": "nav-icon fas fa-server",
+    "url": "/equipment/list"
+   }
+  ]
+ },
+ {
+  "group": null,
+  "icon": null,
+  "items": [
+   {
+    "name": "设备账号管理",
+    "icon": "nav-icon fa fa-lock",
+    "url": "/passwdInfo/list"
+   }
+  ]
+ },
+ {
+  "group": null,
+  "icon": null,
+  "items": [
+   {
+    "name": "终端运行统计",
+    "icon": "nav-icon fas fa-snowflake",
+    "url": "/agentRunState/list"
+   }
+  ]
+ },
+ {
+  "group": null,
+  "icon": null,
+  "items": [
+   {
+    "name": "AI-LLM",
+    "icon": "nav-icon fa-solid fa-cubes",
+    "url": "/largeModel/list"
+   }
+  ]
+ },
+ {
+  "group": null,
+  "icon": null,
+  "items": [
+   {
+    "name": "自动发现",
+    "icon": "nav-icon fa-brands fa-bluesky",
+    "url": "/scanIPMonitor/list"
+   }
+  ]
+ },
+ {
+  "group": null,
+  "icon": null,
+  "items": [
+   {
+    "name": "IPMI监控",
+    "icon": "nav-icon fa-solid fa-atom",
+    "url": "/ipmiTaskInfo/list"
+   }
+  ]
+ },
+ {
+  "group": null,
+  "icon": null,
+  "items": [
+   {
+    "name": "工作笔记",
+    "icon": "nav-icon fas fa-edit",
+    "url": "/shellNoteInfo/list"
+   }
+  ]
+ }
+]

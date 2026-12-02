@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <span onclick="viewWindowsUrl('/daping/index')" style="margin-left:20px;margin-top:10px;color:#fff;background:#fa71cd;display:inline-block;border-radius:3px;padding:4px 8px;cursor:pointer;">大屏可视化 v1版</span>
+    <span onclick="viewWindowsUrl('/dapingNew/index')" style="margin-left:20px;margin-top:10px;color:#fff;background:#4680ff;display:inline-block;border-radius:3px;padding:4px 8px;cursor:pointer;">大屏可视化 v2版</span>
+    <span onclick="viewWindowsUrl('/dapingThree/index')" style="margin-left:20px;margin-top:10px;color:#fff;background:#4caf50;display:inline-block;border-radius:3px;padding:4px 8px;cursor:pointer;">大屏可视化 v3版</span>
+    <span onclick="viewWindowsUrl('/dapingFour/index')" style="margin-left:20px;margin-top:10px;color:#fff;background:#4680ff;display:inline-block;border-radius:3px;padding:4px 8px;cursor:pointer;">大屏可视化 v4版</span>
+    <span onclick="viewWindowsUrl('/dapingFive/index')" style="margin-left:20px;margin-top:10px;color:#fff;background:#ff9800;display:inline-block;border-radius:3px;padding:4px 8px;cursor:pointer;">大屏可视化 v5版</span>
+    <span onclick="viewWindowsUrl('/dapingSix/index')" style="margin-left:20px;margin-top:10px;color:#fff;background:#9267ff;display:inline-block;border-radius:3px;padding:4px 8px;cursor:pointer;">大屏可视化 v6版</span>
+    <span onclick="viewWindowsUrl('/dapingSeven/index')" style="margin-left:20px;margin-top:10px;color:#fff;background:#FF5370;display:inline-block;border-radius:3px;padding:4px 8px;cursor:pointer;">大屏可视化 v7版</span>
+    <span onclick="viewWindowsUrl('/dapingEight/index')" style="margin-left:20px;margin-top:10px;color:#fff;background:#1dc5c5;display:inline-block;border-radius:3px;padding:4px 8px;cursor:pointer;">大屏可视化 v8版</span>
+    <span onclick="viewWindowsUrl('/dapingNine/index')" style="margin-left:20px;margin-top:10px;color:#fff;background:#8a4be2;display:inline-block;border-radius:3px;padding:4px 8px;cursor:pointer;">大屏可视化 v9版</span>
+    <span onclick="viewWindowsUrl('/dapingTen/index')" style="margin-left:20px;margin-top:10px;color:#fff;background:#26A3FF;display:inline-block;border-radius:3px;padding:4px 8px;cursor:pointer;">大屏可视化 v10版</span>
+    <span onclick="viewWindowsUrl('/dapingEleven/index')" style="margin-left:20px;margin-top:10px;color:#fff;background:#26CD7B;display:inline-block;border-radius:3px;padding:4px 8px;cursor:pointer;">大屏可视化 v11版</span>
+    <span onclick="viewWindowsUrl('/dapingTwelve/index')" style="margin-left:20px;margin-top:10px;color:#fff;background:#FFD22F;display:inline-block;border-radius:3px;padding:4px 8px;cursor:pointer;">大屏可视化 v12版</span>
+    <span onclick="viewWindowsUrl('/dash/main?dashView=1')" style="margin-left:20px;margin-top:10px;color:#fff;background:#6c757d;display:inline-block;border-radius:3px;padding:4px 8px;cursor:pointer;">公众看板</span>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function viewWindowsUrl(url){ window.open(SERVER_SERVLET_CONTEXT_PATH + url); }
+</script>
+{% endblock %}

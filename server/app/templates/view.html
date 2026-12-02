@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-11">
+      <div class="card card-primary">
+        <div class="card-header">
+          <h3 class="card-title">{{ view_title }}</h3>
+          <div class="float-sm-right"><a href="javascript:history.back()">返回上级</a></div>
+        </div>
+        <div class="card-body">
+          <table class="table table-bordered">
+            <tbody>
+              {% for label, value in items %}
+              <tr>
+                <th style="width:220px">{{ label }}</th>
+                <td style="white-space:pre-wrap">{{ value }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer">
+          <button type="button" onclick="goback()" class="btn bg-danger btn-sm"><i class="fas fa-backward"></i> 返 回</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
