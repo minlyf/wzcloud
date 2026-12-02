@@ -42,6 +42,17 @@ IS_WIN = platform.system() == "Windows"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
+def run_cmd(cmd, timeout=20, text=True):
+    """subprocess.run 的 Python 3.6 兼容封装。
+
+    capture_output/text 是 3.7+ 参数，CentOS 7 自带 Python 3.6.8 不支持，
+    统一用 stdout/stderr=PIPE + universal_newlines 实现等价行为。
+    返回 CompletedProcess（含 returncode/stdout/stderr）。
+    """
+    return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          universal_newlines=text, timeout=timeout)
+
+
 # ---------------- 配置 ----------------
 def load_config(path):
     cfg = {
@@ -202,9 +213,9 @@ def net_connections_count():
         # Windows 非管理员 / 部分 Linux 受限环境：退化为命令行统计
         try:
             if IS_WIN:
-                out = subprocess.run(["netstat", "-an"], capture_output=True, text=True, timeout=20).stdout
+                out = run_cmd(["netstat", "-an"], timeout=20).stdout
                 return len([l for l in out.splitlines() if "ESTABLISHED" in l or "LISTENING" in l])
-            out = subprocess.run(["ss", "-ant"], capture_output=True, text=True, timeout=20).stdout
+            out = run_cmd(["ss", "-ant"], timeout=20).stdout
             return max(0, len(out.splitlines()) - 1)
         except Exception:
             return 0
@@ -429,7 +440,7 @@ def docker_result(task):
     if not key:
         return {"id": task["id"], "state": "2"}
     try:
-        out = subprocess.run(["docker", "inspect", key], capture_output=True, text=True, timeout=15)
+        out = run_cmd(["docker", "inspect", key], timeout=15)
         if out.returncode != 0:
             return {"id": task["id"], "state": "2"}
         info = json.loads(out.stdout)[0]
@@ -512,7 +523,7 @@ def gpu_data(cmd):
     if not cmd or cmd == "no":
         return ""
     try:
-        out = subprocess.run(cmd.split(), capture_output=True, text=True, timeout=15)
+        out = run_cmd(cmd.split(), timeout=15)
         return out.stdout[:5000] if out.returncode == 0 else ""
     except (OSError, subprocess.TimeoutExpired):
         return ""
@@ -532,9 +543,9 @@ def run_shell(shell, log):
             continue
         try:
             if IS_WIN:
-                r = subprocess.run(["cmd", "/c", line], capture_output=True, timeout=120)
+                r = run_cmd(["cmd", "/c", line], timeout=120, text=False)
             else:
-                r = subprocess.run(["/bin/sh", "-c", line], capture_output=True, timeout=120)
+                r = run_cmd(["/bin/sh", "-c", line], timeout=120, text=False)
             out = (r.stdout or b"").decode("utf-8", "replace") + (r.stderr or b"").decode("utf-8", "replace")
             outputs.append(f"$ {line}\n{out.strip()}")
         except subprocess.TimeoutExpired:

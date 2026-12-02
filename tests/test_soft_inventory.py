@@ -98,3 +98,39 @@ def test_scan_returns_list():
     for it in items:
         assert it["name"] in si.SOFTWARE
         assert {"version", "path", "source", "pid", "updateTime"} <= set(it)
+
+
+def test_rabbitmq_version_not_erlang(monkeypatch):
+    """RabbitMQ 版本须取真实版本号，而非 beam.smp(Erlang VM) 的 ERTS 版本。
+
+    回归 bug：曾把 Erlang 运行时版本(如 8.3.5)误报成 RabbitMQ 版本。
+    修复后优先级：rpm/dpkg → lib/rabbitmq_server-* 目录 → rabbitmqctl。
+    """
+    # rpm 命中真实版本
+    monkeypatch.setattr(si, "_pkg_version", lambda k: ("3.6.16", "包管理(rpm)"))
+    assert si._rabbitmq_version() == ("3.6.16", "包管理(rpm)")
+    # 无 rpm → rabbitmqctl 兜底
+    monkeypatch.setattr(si, "_pkg_version", lambda k: ("", ""))
+    monkeypatch.setattr(si._glob, "glob", lambda p: [])
+    monkeypatch.setattr(si, "_run", lambda cmd, timeout=6: "3.12.10" if "rabbitmqctl" in cmd else "")
+    assert si._rabbitmq_version() == ("3.12.10", "rabbitmqctl")
+
+
+def test_no_py37_only_subprocess_kwargs():
+    """CentOS 7 自带 Python 3.6.8 不支持 subprocess 的 capture_output/text 参数。
+
+    回归 bug：曾用 capture_output=True 导致 disk 任务在 3.6 上报错。
+    确保两个 agent 源文件不再出现这些 3.7+ 专属参数。
+    """
+    import ast
+    for fname in ("wzcloud_agent.py", "soft_inventory.py"):
+        path = os.path.join(AGENT_DIR, fname)
+        src = open(path, encoding="utf-8").read()
+        tree = ast.parse(src)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and getattr(node.func, "attr", "") == "run":
+                kws = {kw.arg for kw in node.keywords}
+                assert not (kws & {"capture_output", "text", "encoding", "errors"}), \
+                    "%s 使用了 Python 3.7+ 专属 subprocess.run 参数: %s" % (fname, kws)
+        # 整体须能按 3.6 语法解析
+        ast.parse(src, feature_version=(3, 6))

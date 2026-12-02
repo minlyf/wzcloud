@@ -106,6 +106,8 @@ SOFTWARE = {
         "dirs": ["/usr/lib/rabbitmq", "/usr/local/rabbitmq", "/opt/rabbitmq", "C:\\Program Files\\RabbitMQ"],
         "markers": ["sbin/rabbitmq-server.bat", "sbin/rabbitmq-server"],
         "pkg": ["rabbitmq-server"],
+        # beam.smp 是通用 Erlang VM，其版本(ERTS)≠RabbitMQ 版本，禁止从 exe 取版本
+        "no_exe_version": True,
     },
     "rocketmq": {
         "cmdline_pat": [r"NamesrvStartup", r"BrokerStartup", r"rocketmq"],
@@ -125,9 +127,9 @@ _ORDER = ["nginx", "mysql", "sqlserver", "java", "tomcat", "kafka", "redis", "ra
 # ---------------- 基础工具 ----------------
 
 def _run(cmd, timeout=6):
-    """执行命令返回 stdout+stderr；异常/超时返回 ""。"""
+    """执行命令返回 stdout+stderr；异常/超时返回 ""。（Python 3.6 兼容，不用 capture_output）"""
     try:
-        r = subprocess.run(cmd, capture_output=True, timeout=timeout)
+        r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout)
         return ((r.stdout or b"") + (r.stderr or b"")).decode("utf-8", "replace").strip()
     except (OSError, subprocess.TimeoutExpired):
         return ""
@@ -332,26 +334,53 @@ def _dir_probe(key, out, max_hits=6):
             _add(out, key, _dir_soft_version(key, c), c, "文件扫描")
 
 
-def _pkg_probe(key, out):
-    """rpm / dpkg 登记版本（Linux）；命中返回 True。"""
+def _pkg_version(key):
+    """查 rpm/dpkg 登记版本（Linux），返回 (version, source)；无则 ("", "")。"""
     pkgs = SOFTWARE[key].get("pkg", [])
     if not pkgs or IS_WIN:
-        return False
+        return "", ""
     rpm = _run(["rpm", "-qa", "--queryformat", "%{NAME} %{VERSION}\\n"], timeout=10)
     if rpm and "package" not in rpm[:40].lower():
         for p in pkgs:
             m = re.search(r"^" + re.escape(p) + r"\s+(" + VER + r")", rpm, re.M)
             if m:
-                _add(out, key, m.group(1), "", "包管理(rpm)")
-                return True
+                return m.group(1), "包管理(rpm)"
     dk = _run(["dpkg-query", "-f", "${Package} ${Version}\n", "-W"], timeout=10)
     if dk:
         for p in pkgs:
             m = re.search(r"^" + re.escape(p) + r"\s+(\S+)", dk, re.M)
             if m:
                 mv = re.match(VER, m.group(1))
-                _add(out, key, mv.group(0) if mv else m.group(1), "", "包管理(dpkg)")
-                return True
+                return (mv.group(0) if mv else m.group(1)), "包管理(dpkg)"
+    return "", ""
+
+
+def _rabbitmq_version():
+    """RabbitMQ 真实版本（beam.smp 是通用 Erlang VM，其版本≠RabbitMQ 版本）。
+
+    优先级：rpm/dpkg → lib/rabbitmq_server-* 目录名 → rabbitmqctl。
+    """
+    v, src = _pkg_version("rabbitmq")
+    if v:
+        return v, src
+    for d in ("/usr/lib/rabbitmq/lib", "/usr/lib64/rabbitmq/lib", "/usr/local/rabbitmq/lib"):
+        for sub in _glob.glob(os.path.join(d, "rabbitmq_server-*")):
+            m = re.search(r"rabbitmq_server-(\d+\.\d+(?:\.\d+)?)", os.path.basename(sub))
+            if m:
+                return m.group(1), "文件扫描"
+    out = _run(["rabbitmqctl", "version"], timeout=8)
+    m = re.search(r"(\d+\.\d+\.\d+)", out)
+    if m:
+        return m.group(1), "rabbitmqctl"
+    return "", ""
+
+
+def _pkg_probe(key, out):
+    """rpm / dpkg 登记版本（Linux）；命中返回 True。"""
+    v, src = _pkg_version(key)
+    if v:
+        _add(out, key, v, "", src)
+        return True
     return False
 
 
@@ -540,8 +569,13 @@ def scan_software(verbose=False):
                     if not any(k in pname for k in defn["procs"]) or (exe and exe in seen):
                         continue
                     seen.add(exe)
-                    v = _bin_version(exe, defn) or _bin_version(_resolve_bin(defn), defn)
-                    _add(out, key, v, exe or pname, "进程", pid=pid)
+                    if defn.get("no_exe_version"):
+                        # beam.smp 等通用 VM：版本不能用 exe，走专用探测
+                        v, vsrc = _rabbitmq_version()
+                        _add(out, key, v, exe or pname, ("进程+" + vsrc) if v else "进程", pid=pid)
+                    else:
+                        v = _bin_version(exe, defn) or _bin_version(_resolve_bin(defn), defn)
+                        _add(out, key, v, exe or pname, "进程", pid=pid)
                     got = True
                     if len(out.get(key + "_list", [])) >= 5:
                         break

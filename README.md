@@ -43,6 +43,21 @@ python run.py --port 9998 --host 0.0.0.0   # 局域网访问
 - 能力：主机指标、磁盘/IO/温度、进程/端口/DOCKER 任务监控、日志关键字扫描、文件防篡改 MD5、指令下发执行、离线判定与告警恢复、软件资产版本探测
 - 新主机首次上报自动注册上线；详见 `agent/README.md`
 
+### 远程一键部署（scripts/deploy_agent.py）
+
+把 agent 部署到远程 Linux 主机（SSH 密码认证），支持批量加主机：
+
+```bash
+python -m pip install paramiko          # 本机装依赖
+python scripts/deploy_agent.py \
+    --host 192.0.2.10 --user root --password '密码' \
+    --server-url http://192.0.2.1:9998 --bind-ip 192.0.2.10 --systemd
+```
+
+- `--server-url` 须填目标机能访问的平台地址（非 localhost）；`--bind-ip` 多网卡机器必须显式指定
+- `--systemd` 配置开机自启 + 崩溃重拉（生产推荐）
+- 已内置 CentOS 7 / Python 3.6 兼容处理（pip 升级 + psutil 预编译 wheel）；详见 `scripts/README.md`
+
 ## 软件资产版本探测（编译安装/安装包均可扫到）
 
 agent 自动扫描 9 类中间件/数据库软件及版本，平台「资源管理 → 软件资产」页面展示（`/softInfo/list`）。
@@ -64,6 +79,7 @@ agent 自动扫描 9 类中间件/数据库软件及版本，平台「资源管�
 - Tomcat/Kafka/RocketMQ 进程名都是 `java`，按命令行特征（`CATALINA_HOME`、`kafka.Kafka`、`NamesrvStartup`）区分识别
 - 一台机器多实例（多版本 JDK、多套 Tomcat）分别输出记录
 - 编译安装无包管理登记时，靠 jar manifest 和 release 文件精确取版本号（已用 fixture 验证 tomcat 10.1.16 / kafka 3.6.0 / rocketmq 4.9.4 / jdk 17.0.2 均扫到）
+- **RabbitMQ 特殊处理**：其进程是通用 Erlang VM（`beam.smp`），exe 版本是 ERTS 而非 RabbitMQ，故禁止从 exe 取版本，改走 rpm/dpkg → `lib/rabbitmq_server-*` 目录 → `rabbitmqctl`（实测正确识别 3.6.16）
 
 **配置**（`agent/config/application.properties`）：
 - `softwareScan=yes` 是否探测
